@@ -1,0 +1,27 @@
+{
+  "evidence_id": "L06-VERIFIED-CACHE-PAUSE-V1212-20260816-030",
+  "level": 6,
+  "title": "v1.2.12 verified-cache recovery + pauseable download build acceptance",
+  "generated_at": "2026-08-16T14:44:36+03:00",
+  "evidence_mode": "AUTOMATED_BUILD_VALIDATION_PRESTAGE",
+  "project_version": "1.2.12",
+  "checks": {
+    "3b_sha256_matches_current_pinned_artifact": true,
+    "3b_and_7b_use_immutable_revisions": true,
+    "existing_valid_gguf_is_verified_before_network": true,
+    "unchanged_verified_file_uses_cached_hash_receipt": true,
+    "verified_gguf_import_failure_does_not_trigger_redownload": true,
+    "range_download_is_primary_resumable_transport": true,
+    "download_pause_resume_control_is_wired_ui_to_runtime": true,
+    "partial_bytes_are_preserved_across_pause_resume": true,
+    "transient_range_failures_retry_until_success_or_user_action": true,
+    "bounded_retry_backoff_prevents_busy_loop": true,
+    "capacity_stop_cancels_download_without_deleting_partial": true,
+    "next_run_resumes_partial_file_from_disk": true,
+    "pytest_84_of_84": true,
+    "unittest_84_of_84": true
+  },
+  "source_regression": "Target-PC v1.2.11 downloaded 3B fully but rejected digest 16fddf54...6ec915 against stale 8c05d5ef...96dc68.",
+  "claim_boundary": "Build-level regression acceptance only. Fresh target-PC 3B/7B load, GPU offload, benchmark and cleanup evidence is still required.",
+  "retry_policy": "Transient network/reset/read failures are non-terminal and retry indefinitely with bounded backoff. Explicit Pause suspends; Resume continues; Stop preserves partial bytes. Deterministic fatal URL/auth/range-contract errors may terminate."
+}

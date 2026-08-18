@@ -1,0 +1,15 @@
+{
+  "evidence_id": "L01-HOT-SERVER-ARCH-20260815-010",
+  "level": 1,
+  "title": "Local Transformers Hot Server architecture acceptance v1.2.6",
+  "timestamp": "2026-08-15T15:55:36+03:00",
+  "evidence_mode": "AUTOMATED_LOCAL_VALIDATION",
+  "checks": {
+    "separate_project_52": true,
+    "main_project_api_only": true,
+    "endpoint": "http://127.0.0.1:8152",
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "readiness_independent_from_model_residency": true
+  },
+  "claim_boundary": "Build-level proof; target-PC session logs must revalidate runtime behavior."
+}

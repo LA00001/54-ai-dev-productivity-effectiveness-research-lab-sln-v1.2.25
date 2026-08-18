@@ -1,0 +1,44 @@
+{
+  "schema": "target-pc-release-matrix-evidence-v1",
+  "evidence_id": "L04-TARGET-PC-MATRIX-PASS-20260816-019",
+  "observed_on": "REAL_TARGET_PC_LOGS",
+  "project_version": "1.2.8",
+  "companion_hot_server_version": "1.0.2",
+  "matrix_run_id": "matrix-da0f6cd82270",
+  "started_at": "2026-08-15T22:36:59.185898+00:00",
+  "finished_at": "2026-08-15T22:59:36.427006+00:00",
+  "total_ms": 1357442.45,
+  "active_cells_ms": 897933.98,
+  "generation_ms": 808017.46,
+  "evaluation_ms": 89424.12,
+  "final_cleanup_ms": 69464.68,
+  "completed_cells": 9,
+  "total_cells": 9,
+  "release_gate": "PASS",
+  "harness_errors": 0,
+  "incomplete_trace_cells": 0,
+  "status_counts": {
+    "model_degraded": 9
+  },
+  "model_results": {
+    "HuggingFaceTB/SmolLM2-135M-Instruct": {
+      "core_tests": 0.125,
+      "contract_tests": 0.313,
+      "hard_tests": 0.125,
+      "interpretation": "MODEL_DEGRADED; infrastructure complete"
+    },
+    "qwen2.5-coder:1.5b": {
+      "core_tests": 0.771,
+      "contract_tests": 0.688,
+      "hard_tests": 0.813,
+      "interpretation": "MODEL_DEGRADED by frozen release threshold; strongest current release-matrix quality"
+    },
+    "qwen2.5-1.5b-instruct": {
+      "core_tests": 0.479,
+      "contract_tests": 0.688,
+      "hard_tests": 0.438,
+      "interpretation": "MODEL_DEGRADED by frozen release threshold"
+    }
+  },
+  "claim_boundary": "This proves the v1.2.8 release harness/runtime path completed all nine cells with zero HARNESS_ERROR and complete traces. It does not close Level 5 full 12-task revalidation or Level 6 model selection."
+}

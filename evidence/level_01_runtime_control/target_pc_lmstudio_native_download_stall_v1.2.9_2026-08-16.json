@@ -1,0 +1,20 @@
+{
+  "schema": "evidence-receipt-v1",
+  "project_version": "1.2.9",
+  "evidence_mode": "REAL_TARGET_PC_LOG_FINDING",
+  "observed_at_utc": "2026-08-16T09:47:12+00:00",
+  "component": "LM Studio model acquisition",
+  "target": "Qwen2.5-Coder 3B Instruct Q4_K_M",
+  "finding": "LM Studio native download reached about 22 MiB of about 1840 MiB and then repeatedly reported 0.0 MiB/s with no byte progress.",
+  "samples": [
+    "22/1840 MB · 0.0 MB/s at 09:47:12Z",
+    "same byte count at 09:47:24Z",
+    "same byte count at 09:47:36Z",
+    "same byte count at 09:47:49Z",
+    "same byte count at 09:48:01Z",
+    "same byte count at 09:48:13Z"
+  ],
+  "classification": "ACQUISITION_PATH_STALL_NOT_HARDWARE_LIMIT",
+  "superseding_action": "v1.2.10 moves heavy candidates first and uses direct resumable Hugging Face GGUF download before LM Studio native download.",
+  "privacy": "Sanitized receipt; no command lines, credentials or absolute user paths embedded."
+}

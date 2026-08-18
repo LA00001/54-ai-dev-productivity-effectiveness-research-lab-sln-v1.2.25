@@ -1,0 +1,52 @@
+{
+  "evidence_id": "L03-STAT-20260814-001",
+  "level": 3,
+  "title": "Experiment & Statistics known-ground-truth acceptance",
+  "generated_at": "2026-08-14T23:26:27+03:00",
+  "evidence_mode": "SYNTHETIC_GROUND_TRUTH",
+  "known_effect_case": {
+    "control_mean_approx": 103,
+    "treatment_mean_approx": 83,
+    "bootstrap_ci": {
+      "low": -20.549999999999997,
+      "high": -19.430000000000007,
+      "confidence": 0.95,
+      "iterations": 1200
+    },
+    "permutation_p_value": 0.0008326394671107411
+  },
+  "cuped_case": {
+    "theta": 2.5,
+    "variance_reduction_pct": 99.96161090250368
+  },
+  "srm_case": {
+    "balanced": {
+      "chi_square": 0.0,
+      "p_value": 1.0,
+      "alert": false
+    },
+    "skewed": {
+      "chi_square": 360.0,
+      "p_value": 2.8156843046193392e-80,
+      "alert": true
+    }
+  },
+  "power_case": {
+    "n100_mde": 7.924079623198691,
+    "n1000_mde": 2.505813996983669
+  },
+  "checks": {
+    "known_negative_effect_ci_excludes_zero": true,
+    "known_negative_effect_permutation_significant": true,
+    "cuped_reduces_variance": true,
+    "balanced_allocation_no_srm_alert": true,
+    "skewed_allocation_srm_alert": true,
+    "mde_improves_with_sample_size": true
+  },
+  "summary": {
+    "passed": 6,
+    "total": 6,
+    "status": "PASS"
+  },
+  "claim_boundary": "Validates the mathematics against known synthetic ground truth; it is not evidence that real developers become faster."
+}

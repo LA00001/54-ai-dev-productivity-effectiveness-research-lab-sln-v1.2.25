@@ -1,0 +1,20 @@
+{
+  "evidence_id": "L02-OBS-20260814-001",
+  "level": 2,
+  "title": "Data & Observability persistence acceptance",
+  "generated_at": "2026-08-14T23:26:27+03:00",
+  "evidence_mode": "AUTOMATED_LOCAL_VALIDATION",
+  "checks": {
+    "csv_export_exists": true,
+    "history_persisted": true,
+    "log_persisted": true,
+    "row_identity_present": true,
+    "timestamps_present": true
+  },
+  "summary": {
+    "passed": 5,
+    "total": 5,
+    "status": "PASS"
+  },
+  "note": "Build-time validation of local telemetry persistence and traceability contract. It does not substitute for production retention/SLO validation."
+}

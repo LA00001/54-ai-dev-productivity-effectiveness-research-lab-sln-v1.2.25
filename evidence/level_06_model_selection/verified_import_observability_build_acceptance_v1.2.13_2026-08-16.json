@@ -1,0 +1,26 @@
+{
+  "schema": "build-acceptance-v1",
+  "title": "v1.2.13 verified GGUF catalog registration + import observability build acceptance",
+  "captured_at": "2026-08-16T13:53:50.093477+00:00",
+  "project_version": "1.2.13",
+  "evidence_mode": "AUTOMATED_BUILD_VALIDATION_PRESTAGE",
+  "trigger": "Target-PC v1.2.12 verified the 3B GGUF but LM Studio catalog registration stalled; older fallbacks also left stale native download jobs despite complete LocalAppData GGUFs.",
+  "implemented": [
+    "Separate IMPORT phase after verified cache; IMPORT_FAIL taxonomy.",
+    "Verified 3B/7B registration uses direct NTFS hard-link FIRST in LM Studio publisher/repo/file layout.",
+    "Registration uses isolated ai-effectiveness-lab/<repo> namespace so historical lmstudio-community native download jobs cannot collide with the verified cache.",
+    "Authoritative LocalAppData GGUF is never moved and heavy verified-cache path never creates a new native LM Studio download job.",
+    "Catalog discovery is bounded and emits row counts/model-key heartbeat; lms import --hard-link is only a 15-second fallback with 2-second process heartbeat.",
+    "Dedicated runtime/lmstudio-imports/<job>.jsonl forensic stream records source bytes/SHA, roots, target links, legacy targets, probes, fallback PID/timeout and final method.",
+    "Capacity UI polling accelerated to 500 ms."
+  ],
+  "tests": {
+    "pytest": "85/85 PASS",
+    "unittest": "85/85 PASS",
+    "compileall": "PASS",
+    "javascript_syntax": "PASS",
+    "http_health": "PASS · version 1.2.13",
+    "evidence_integrity": "PASS after final evidence hash refresh"
+  },
+  "claim_boundary": "Build validation only. Target-PC must confirm LM Studio 0.4.20 discovers the isolated hard-linked 3B/7B models and proceeds to estimate/load."
+}

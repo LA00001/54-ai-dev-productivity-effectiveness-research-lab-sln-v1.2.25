@@ -1,0 +1,22 @@
+-- Primary metric: control vs AI cycle time with explicit early filtering
+-- Pattern: read only needed columns, filter date first, aggregate second.
+
+$from = "2026-07-01";
+
+$base = SELECT
+    cohort,
+    cycle_minutes,
+    review_minutes,
+    defects_7d
+FROM `//home/demo/ai_effectiveness/dev_tasks`
+WHERE event_date >= $from;
+
+SELECT
+    cohort,
+    COUNT(*) AS tasks,
+    AVG(cycle_minutes) AS avg_cycle_minutes,
+    AVG(review_minutes) AS avg_review_minutes,
+    AVG(CAST(defects_7d AS Double)) AS defect_rate
+FROM $base
+GROUP BY cohort
+ORDER BY cohort;

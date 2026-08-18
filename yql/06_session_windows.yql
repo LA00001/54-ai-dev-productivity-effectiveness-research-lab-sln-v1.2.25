@@ -1,0 +1,14 @@
+-- SessionWindow example for developer activity sessions
+-- Public reference: https://ytsaurus.tech/docs/en/yql/syntax/group_by
+-- event_ts must be a timestamp-like value in the target dataset.
+
+SELECT
+    developer_id,
+    session_start,
+    COUNT(*) AS events_in_session,
+    SUM(active_minutes) AS active_minutes
+FROM `//home/demo/ai_effectiveness/dev_activity_events`
+WHERE event_date >= "2026-07-01"
+GROUP BY
+    developer_id,
+    SessionWindow(event_ts, Interval("PT30M")) AS session_start;

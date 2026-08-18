@@ -1,0 +1,25 @@
+-- Window functions for metric monitoring
+-- YQL supports OVER / PARTITION BY / WINDOW; public reference:
+-- https://ytsaurus.tech/docs/en/yql/syntax/window
+
+$daily = SELECT
+    event_date,
+    cohort,
+    COUNT(*) AS tasks,
+    AVG(cycle_minutes) AS avg_cycle_minutes
+FROM `//home/demo/ai_effectiveness/dev_tasks`
+WHERE event_date >= "2026-07-01"
+GROUP BY event_date, cohort;
+
+SELECT
+    event_date,
+    cohort,
+    avg_cycle_minutes,
+    AVG(avg_cycle_minutes) OVER seven_day AS rolling_avg_cycle_minutes
+FROM $daily
+WINDOW seven_day AS (
+    PARTITION BY cohort
+    ORDER BY event_date
+    ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+)
+ORDER BY event_date, cohort;

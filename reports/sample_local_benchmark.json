@@ -1,0 +1,72 @@
+{
+  "rows": 25000,
+  "generation_ms": 498.5,
+  "analysis_ms": 13146.54,
+  "directional_uplift_pct": 9.0005,
+  "permutation_p_value": 0.0024937655860349127,
+  "balance": {
+    "srm": {
+      "chi_square": 0.11664,
+      "p_value": 0.7327076445879939,
+      "alert": false
+    },
+    "covariates": {
+      "pre_cycle_minutes": {
+        "smd": 0.022871955465014807,
+        "balanced": true
+      },
+      "pr_size_lines": {
+        "smd": 0.009473283238851654,
+        "balanced": true
+      },
+      "complexity": {
+        "control_share": {
+          "high": 0.19562254469654453,
+          "low": 0.352441273150004,
+          "medium": 0.45193618215345144
+        },
+        "ai_share": {
+          "high": 0.2073122056358266,
+          "low": 0.3512413187514968,
+          "medium": 0.44144647561267664
+        },
+        "max_abs_share_delta": 0.011689660939282087
+      },
+      "task_type": {
+        "control_share": {
+          "analytics": 0.12042010743205324,
+          "bugfix": 0.22015553595766857,
+          "feature": 0.37721478393329594,
+          "refactor": 0.14254790347149843,
+          "tests": 0.13966166920548384
+        },
+        "ai_share": {
+          "analytics": 0.12229584098347569,
+          "bugfix": 0.22223996168276522,
+          "feature": 0.38189510656980924,
+          "refactor": 0.1386604933343977,
+          "tests": 0.13490859742955216
+        },
+        "max_abs_share_delta": 0.004753071775931678
+      },
+      "team": {
+        "control_share": {
+          "Dispatch": 0.2270504289264812,
+          "Growth": 0.17814479275234507,
+          "Maps": 0.21542531868836687,
+          "Payments": 0.17100938026136456,
+          "Platform": 0.2083700793714423
+        },
+        "ai_share": {
+          "Dispatch": 0.2271892711742636,
+          "Growth": 0.17937255528059393,
+          "Maps": 0.2235970304143051,
+          "Payments": 0.1702722120220324,
+          "Platform": 0.19956893110880497
+        },
+        "max_abs_share_delta": 0.008801148262637337
+      }
+    }
+  },
+  "note": "Local deterministic benchmark; not a distributed/YQL cluster performance claim."
+}

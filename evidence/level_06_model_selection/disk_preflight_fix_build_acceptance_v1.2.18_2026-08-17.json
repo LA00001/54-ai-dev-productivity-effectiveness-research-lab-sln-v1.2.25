@@ -1,0 +1,24 @@
+{
+  "evidence_id": "L06-DISK-PREFLIGHT-V1218-20260817-039",
+  "level": 6,
+  "title": "v1.2.18 Capacity Lab disk-preflight correction build acceptance",
+  "generated_at": "2026-08-16T22:11:42.732808+00:00",
+  "evidence_mode": "AUTOMATED_BUILD_VALIDATION_PRESTAGE",
+  "project_version": "1.2.18",
+  "checks": {
+    "full_regression_101_of_101": true,
+    "python_compileall": true,
+    "javascript_syntax": true,
+    "http_health_version_1_2_18": true,
+    "target_shape_23_4_gib_near_5pct_not_blocked": true,
+    "legacy_disk_percent_policy_removed_on_upgrade": true,
+    "download_guard_remains_absolute_byte_based": true,
+    "first_7b_profile_remains_gpu_2_percent": true
+  },
+  "summary": {
+    "passed": 8,
+    "total": 8,
+    "status": "PASS"
+  },
+  "claim_boundary": "Build-time regression proves disk percentage cannot block a cached Capacity workload. Actual 7B model stability still requires a fresh target-PC run."
+}

@@ -1,0 +1,15 @@
+{
+  "evidence_id": "L01-TARGET-PC-3B-STALE-PIN-V1211-20260816-029",
+  "level": 1,
+  "title": "Target-PC v1.2.11 complete 3B GGUF rejected by stale SHA-256 pin",
+  "observed_at": "2026-08-16T14:35:56+03:00",
+  "evidence_mode": "REAL_TARGET_PC_LOG_FINDING",
+  "capacity_target": "Qwen2.5-Coder 3B Instruct · LM Studio",
+  "filename": "Qwen2.5-Coder-3B-Instruct-Q4_K_M.gguf",
+  "observed_downloaded_sha256": "16fddf54a0b8212b0d36d6797fdfeb12da5ee6b2864383df4a74d861ab6ec915",
+  "v1_2_11_expected_sha256": "8c05d5ef7f699324e5d0898c16fd647172534486429cd7af3e024d109796dc68",
+  "finding": "Range download reached the complete artifact, then the build rejected it only because its embedded SHA-256 pin referred to an older upstream artifact. Subsequent lms get/native fallbacks were unnecessary.",
+  "sanitized_log_error": "hf_download_sha256_mismatch:16fddf54a0b8212b0d36d6797fdfeb12da5ee6b2864383df4a74d861ab6ec915; then lms get timeout and native downloader stall",
+  "superseding_action": "v1.2.12 updates the 3B pin, pins immutable revisions, verifies/reuses local cache before network, and never re-downloads a verified GGUF because import failed.",
+  "claim_boundary": "This receipt proves the acquisition failure mode on the target PC. It does not prove that 3B can be loaded or benchmarked on that GPU."
+}

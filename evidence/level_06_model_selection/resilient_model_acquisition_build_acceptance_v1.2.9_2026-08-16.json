@@ -1,0 +1,30 @@
+{
+  "schema": "build-acceptance-v1",
+  "evidence_id": "L06-RESILIENT-ACQUISITION-V129-20260816-022",
+  "project_version": "1.2.9",
+  "evidence_mode": "AUTOMATED_BUILD_VALIDATION_PRESTAGE",
+  "checks": {
+    "local_catalog_first": true,
+    "lmstudio_rest_exact_hf_url": true,
+    "native_no_progress_guard_seconds": 240,
+    "native_phase_cap_seconds": 900,
+    "explicit_huggingface_lms_get_quantization": true,
+    "resumable_direct_gguf_fallback": true,
+    "automatic_lms_import": true,
+    "qwen_3b_q4km_exact_filename": true,
+    "qwen_7b_q4km_exact_filename": true,
+    "direct_3b_sha256_guard": true,
+    "direct_7b_sha256_guard": true,
+    "download_fail_distinct_from_hardware_limit": true,
+    "incomplete_ladder_marks_sweet_spot_provisional": true,
+    "hot_server_minimum_version": "1.0.2",
+    "pytest": "72/72 PASS",
+    "target_pc_3b_7b_inference_validated": false,
+    "unittest": "72/72 PASS",
+    "python_compileall": "PASS",
+    "javascript_node_check": "PASS",
+    "evidence_integrity": "32/32 VERIFIED",
+    "http_health_smoke": "200 · version 1.2.9"
+  },
+  "claim_boundary": "Build/regression acceptance only. It proves acquisition/classification logic is implemented and unit-tested. It does not prove that the target Windows PC can load or run Qwen2.5-Coder 3B/7B until a fresh Capacity Lab completes those stages."
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "build-acceptance-v1",
+  "project_version": "1.2.11",
+  "title": "v1.2.11 fast-start + resilient heavy-model transport build acceptance",
+  "timestamp": "2026-08-16T13:52:00+03:00",
+  "evidence_mode": "AUTOMATED_BUILD_VALIDATION_PRESTAGE",
+  "target_pc_findings_addressed": [
+    "Capacity Lab could spend roughly five minutes in resource preparation before first heavy-model download became visible.",
+    "Direct Hugging Face urllib stream reproduced WinError 10054 on target Windows PC."
+  ],
+  "fixes": [
+    "3B/7B acquisition dispatches before full Windows telemetry and provider isolation.",
+    "Capacity provider isolation reuses one authoritative precheck snapshot and suppresses duplicate per-provider full WMI snapshots.",
+    "curl.exe first transport: resumable output, HTTP/1.1, retry-all-errors, low-speed detection, 60-second no-progress fuse.",
+    "Independent HTTP Range chunk fallback retries only the failed chunk.",
+    "Pinned SHA-256 remains mandatory before unattended lms import.",
+    "capacity.json records first_download_dispatch_ms."
+  ],
+  "validation": {
+    "pytest": "77/77 PASS",
+    "unittest": "77/77 PASS",
+    "python_compileall": "PASS",
+    "javascript_syntax": "PASS"
+  },
+  "claim_boundary": "Build tests prove control-flow/retry/fast-start behavior only. Fresh target-PC 3B/7B acquisition and GPU capacity remain to be measured."
+}

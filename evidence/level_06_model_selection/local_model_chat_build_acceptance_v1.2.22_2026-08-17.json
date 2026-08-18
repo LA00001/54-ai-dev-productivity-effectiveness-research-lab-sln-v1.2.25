@@ -1,0 +1,26 @@
+{
+  "schema": "build-acceptance-v1",
+  "version": "1.2.22",
+  "date": "2026-08-17",
+  "feature": "Local Model Chat",
+  "status": "BUILD_ACCEPTED",
+  "checks": {
+    "python_unittest": "112/112 PASS",
+    "python_compileall": "PASS",
+    "javascript_syntax": "PASS",
+    "http_health": "PASS v1.2.22",
+    "local_chat_status_endpoint": "PASS",
+    "local_chat_models_endpoint": "PASS; LM Studio unavailable in Linux build environment is reported honestly",
+    "windows_vulkan_runtime": "TARGET_PC_REQUIRED"
+  },
+  "contracts": [
+    "Separate left-nav Local Model Chat tab",
+    "Dedicated port 12345 by default",
+    "Does not intentionally stop managed LM Studio :1234 when chat uses isolated port",
+    "Visible strict load configuration",
+    "Persistent multi-turn history",
+    "Alias-scoped chat-* cleanup",
+    "Capacity/Matrix/REAL benchmark blocked while live chat model is active"
+  ],
+  "claim_boundary": "Build/test evidence only. Real LM Studio/Vulkan inference must be revalidated on the target Windows PC."
+}

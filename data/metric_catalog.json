@@ -1,0 +1,10 @@
+[
+  {"key":"cycle_time_minutes","role":"primary","direction":"lower","unit":"minutes","why":"direct development speed outcome"},
+  {"key":"review_minutes","role":"guardrail","direction":"lower","unit":"minutes","why":"detects workload shifted to reviewers"},
+  {"key":"rework_minutes","role":"guardrail","direction":"lower","unit":"minutes","why":"detects low-quality first-pass output"},
+  {"key":"defects_7d","role":"guardrail","direction":"lower","unit":"count/task","why":"short-horizon quality regression"},
+  {"key":"quality_score","role":"guardrail","direction":"higher","unit":"score","why":"composite quality diagnostic"},
+  {"key":"satisfaction","role":"guardrail","direction":"higher","unit":"1..5","why":"developer experience"},
+  {"key":"ai_acceptance_rate","role":"diagnostic","direction":"higher","unit":"share","why":"tool adoption / usefulness signal"},
+  {"key":"ai_cost_usd","role":"economic guardrail","direction":"lower","unit":"USD/task","why":"cost-aware effectiveness"}
+]

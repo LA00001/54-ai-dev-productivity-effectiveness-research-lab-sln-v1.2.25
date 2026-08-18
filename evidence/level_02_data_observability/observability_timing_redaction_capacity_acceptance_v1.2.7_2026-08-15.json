@@ -1,0 +1,15 @@
+{
+  "schema": "build-acceptance-v1",
+  "version": "1.2.7",
+  "timestamp": "2026-08-15T17:42:41+03:00",
+  "status": "PASS",
+  "target_pc_execution": false,
+  "validated": [
+    "Matrix Timing 2.0 stores start/finish/total/active/generation/evaluation/cleanup/overhead fields.",
+    "Capacity Lab persistence tree writes capacity state, events, per-target receipts and report automatically.",
+    "Persisted process command lines redact common credential-like CLI/environment values.",
+    "UI exposes Matrix timing and Hardware Capacity Lab without manual export workflow."
+  ],
+  "automated_tests": "63 passed",
+  "claim_boundary": "Build/regression validation only. Real Windows resource cleanup and heavy-model behavior require the next target-PC run."
+}

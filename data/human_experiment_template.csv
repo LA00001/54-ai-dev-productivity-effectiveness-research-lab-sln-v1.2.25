@@ -1,0 +1,11 @@
+task_id,event_date,developer_id,team,task_type,complexity,cohort,ai_tool,pre_cycle_minutes,cycle_minutes,review_minutes,rework_minutes,defects_7d,tests_failed,pr_size_lines,ai_active_minutes,ai_suggestions,ai_suggestions_accepted,ai_cost_usd,satisfaction
+control-001,2026-08-01,dev-001,Platform,feature,medium,control,none,150,145,35,12,0,0,180,0,0,0,0,3.8
+control-002,2026-08-01,dev-002,Platform,bugfix,low,control,none,100,96,22,8,0,0,80,0,0,0,0,4.0
+control-003,2026-08-02,dev-003,Growth,feature,high,control,none,220,230,55,24,1,1,310,0,0,0,0,3.5
+control-004,2026-08-02,dev-004,Growth,tests,medium,control,none,130,128,31,10,0,0,120,0,0,0,0,3.9
+control-005,2026-08-03,dev-005,Maps,refactor,medium,control,none,160,170,42,15,0,0,240,0,0,0,0,3.7
+ai-001,2026-08-01,dev-006,Platform,feature,medium,ai,local-llm,148,132,34,11,0,0,176,14,18,10,0.08,4.3
+ai-002,2026-08-01,dev-007,Platform,bugfix,low,ai,local-llm,102,82,21,7,0,0,84,9,14,10,0.05,4.5
+ai-003,2026-08-02,dev-008,Growth,feature,high,ai,local-llm,218,224,58,27,1,1,320,26,28,9,0.16,3.6
+ai-004,2026-08-02,dev-009,Growth,tests,medium,ai,local-llm,128,110,29,8,0,0,116,12,17,11,0.07,4.4
+ai-005,2026-08-03,dev-010,Maps,refactor,medium,ai,local-llm,162,146,40,13,0,0,236,18,23,12,0.10,4.2

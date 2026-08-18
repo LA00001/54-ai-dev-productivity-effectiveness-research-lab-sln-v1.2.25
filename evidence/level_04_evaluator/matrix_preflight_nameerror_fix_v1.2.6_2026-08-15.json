@@ -1,0 +1,19 @@
+{
+  "evidence_id": "L04-MATRIX-PREFLIGHT-FIX-20260815-011",
+  "level": 4,
+  "title": "v1.2.5 matrix preflight NameError finding and v1.2.6 fix",
+  "timestamp": "2026-08-15T15:55:36+03:00",
+  "evidence_mode": "REAL_TARGET_PC_LOG_FINDING_PLUS_AUTOMATED_FIX",
+  "finding": {
+    "version": "1.2.5",
+    "observed": "3x3 stopped at 0/9",
+    "exception": "NameError: name provider_status is not defined",
+    "location": "resource_supervisor.py matrix_preflight()"
+  },
+  "fix": {
+    "version": "1.2.6",
+    "provider_status_import_scoped_inside_matrix_preflight": true,
+    "transformers_status_is_http_health": true
+  },
+  "claim_boundary": "Code fix is build-validated; target-PC matrix must be rerun."
+}

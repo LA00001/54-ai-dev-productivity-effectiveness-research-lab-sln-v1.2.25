@@ -1,0 +1,46 @@
+{
+  "schema": "build-acceptance-v1",
+  "title": "v1.2.15 7B Recovery Matrix hardening build acceptance",
+  "created_at": "2026-08-16T19:17:28.588939+00:00",
+  "project_version": "1.2.15",
+  "evidence_mode": "AUTOMATED_BUILD_VALIDATION_PRESTAGE",
+  "claim_boundary": "Build/runtime contract validation only. Fresh target-PC execution is required before claiming any 7B profile stable or unsupported.",
+  "capacity_order": [
+    "7B AUTO ctx2048 (no --gpu flag)",
+    "7B GPU MAX ctx2048",
+    "7B GPU 75% ctx2048",
+    "7B GPU 50% ctx2048",
+    "7B GPU 25% ctx2048",
+    "7B GPU 10% ctx2048",
+    "7B GPU 5% ctx2048",
+    "7B GPU 2% ctx2048",
+    "7B GPU OFF ctx2048",
+    "7B GPU 50% ctx1024",
+    "7B MEMORY TUNED AUTO ctx1024 KV->RAM",
+    "3B CONTROL GPU MAX",
+    "SmolLM2 135M reference",
+    "Ollama 1.5B reference",
+    "LM Studio 1.5B reference"
+  ],
+  "reproduced_v1214_defects_addressed": [
+    "literal --gpu auto rejected by target lms CLI",
+    "capacity.json PermissionError/WinError 5 could pollute profile verdict",
+    "LOW-confidence identical GPU estimate across different partial-offload ratios could be visually misleading",
+    "failed load did not expose enough elapsed/init/native-exit detail"
+  ],
+  "checks": {
+    "python_regression": "PASS · 94/94",
+    "javascript_syntax": "PASS",
+    "python_compileall": "PASS",
+    "http_health": "PASS · version 1.2.15",
+    "eleven_distinct_7b_profiles_before_3b": "PASS",
+    "auto_omits_gpu_flag": "PASS",
+    "low_gpu_10_5_2_and_gpu_off_plumbing": "PASS",
+    "7b_model_key_reused_across_profiles": "PASS",
+    "capacity_file_lock_isolated_from_runtime_verdict": "PASS",
+    "failed_load_lifetime_and_engine_exit_capture": "PASS",
+    "low_confidence_estimate_comparability_guard": "PASS",
+    "advanced_memory_tuned_load_and_actual_config_capture": "PASS",
+    "legacy_pause_resume_verified_cache_cleanup_contracts": "PASS"
+  }
+}

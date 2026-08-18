@@ -1,0 +1,22 @@
+{
+  "schema": "evidence-receipt-v1",
+  "project_version": "1.2.10",
+  "evidence_mode": "AUTOMATED_BUILD_VALIDATION_PRESTAGE",
+  "timestamp_utc": "2026-08-16T09:53:00+00:00",
+  "change_set": [
+    "Capacity order 3B -> 7B -> 135M -> Ollama 1.5B -> LM Studio 1.5B",
+    "3B/7B prefer direct resumable Hugging Face GGUF download",
+    "automatic lms import",
+    "lms get fallback",
+    "LM Studio native download last with bounded stall/phase timeout",
+    "independent 3B and 7B resource receipts",
+    "corrected pinned 3B SHA-256"
+  ],
+  "validation": {
+    "pytest": "73/73 PASS",
+    "unittest": "73/73 PASS",
+    "python_compileall": "PASS",
+    "javascript_syntax": "PASS"
+  },
+  "claim_boundary": "Build validation proves control-flow/regression behavior only. Actual multi-gigabyte acquisition and 3B/7B GPU loading require a fresh target-PC run."
+}

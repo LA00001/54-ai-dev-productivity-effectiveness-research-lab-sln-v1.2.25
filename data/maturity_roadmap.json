@@ -1,0 +1,148 @@
+{
+  "title": "Pyramid & Guide · Live evidence map",
+  "subtitle": "Formal closure from Acceptance Center + live Capacity/Local Chat operational evidence.",
+  "history": [
+    {
+      "at": "2026-08-17T22:06:00+03:00",
+      "kind": "build",
+      "title": "v1.2.24 · Direct STRICT Benchmark Routing Fix",
+      "detail": "Healthy STRICT llama.cpp probes benchmark through their own dynamic OpenAI-compatible endpoint instead of LM Studio :1234. Vulkan OOM errors are compact in UI and raw engine output remains in the forensic command log."
+    },
+    {
+      "at": "2026-08-17T17:25:00+03:00",
+      "kind": "build",
+      "title": "v1.2.23 · Stable Capacity + Local Chat Integration",
+      "detail": "STRICT Capacity probes move to isolated dynamic ports; port collisions become INVALID_RUN; Quality/Reliability/Speed/Efficiency are separated; quality-gated daily recommendation; successful Capacity profiles transfer directly into Local Model Chat; Pyramid overlays live operational evidence."
+    },
+    {
+      "at": "2026-08-14T22:46:31+03:00",
+      "kind": "evidence",
+      "title": "Target-PC runtime evidence",
+      "detail": "Ollama READY, модель qwen2.5:1.5b обнаружена на целевом Windows ПК. Evidence включён в проект."
+    },
+    {
+      "at": "2026-08-14T22:55:42+03:00",
+      "kind": "evidence",
+      "title": "REAL AI benchmark evidence",
+      "detail": "Qwen2.5:1.5b через Ollama: 12 coding tasks, real execution trace, plain 25% pass@1 / 39.58% tests, engineering 25% / 50.00%."
+    },
+    {
+      "at": "2026-08-14T23:26:27+03:00",
+      "kind": "decision",
+      "title": "Введён строгий Acceptance Gate",
+      "detail": "Уровень считается закрытым только при VALIDATED + встроенном evidence artifact + корректном SHA-256."
+    },
+    {
+      "at": "2026-08-14T23:26:27+03:00",
+      "kind": "build",
+      "title": "v1.2.1 · Acceptance Center & Embedded Evidence",
+      "detail": "Пирамида отделена от Acceptance Center; evidence/ становится append-only частью каждого следующего ZIP."
+    },
+    {
+      "at": "2026-08-15T02:45:00+03:00",
+      "kind": "build",
+      "title": "v1.2.2 · Deep Observability & Handoff",
+      "detail": "Логирование расширено до полного audit trail: application/HTTP/UI/runtime/commands/benchmarks/generated code/hidden-test diagnostics/experiments/datasets/errors. Добавлен один Handoff ZIP с SHA-256 manifest."
+    },
+    {
+      "at": "2026-08-15T03:28:00+03:00",
+      "kind": "finding",
+      "title": "Real LM Studio logs reopened evaluator acceptance",
+      "detail": "v1.2.2 target-PC logs exposed import-contract misclassification, execution of model-generated top-level asserts and missing non-mutation coverage. Historical evidence retained; Level 4 reopened for hardening and Level 5 marked for revalidation."
+    },
+    {
+      "at": "2026-08-15T03:42:00+03:00",
+      "kind": "build",
+      "title": "v1.2.3 · Evaluator Hardening",
+      "detail": "Added CONTRACT_VIOLATION, target-function-only isolation, input-mutation hidden-test support and regression evidence. Level 4 revalidated."
+    },
+    {
+      "at": "2026-08-15T03:45:00+03:00",
+      "kind": "build",
+      "title": "v1.2.3 · Sequential 3×3 Release Matrix",
+      "detail": "Three configurable model rows × CORE/CONTRACT/HARD suites, nine cells executed sequentially with automatic matrix logging. Pyramid now jumps to Acceptance Center evidence."
+    },
+    {
+      "at": "2026-08-15T04:25:00+03:00",
+      "kind": "finding",
+      "title": "Target-PC resource lifecycle findings from v1.2.3",
+      "detail": "Real matrix/log evidence showed runtime-repair/preflight gaps, Local Transformers readiness instability, retained AI resources/llama-server after workloads and a Windows atomic matrix persistence WinError 5. Findings are embedded append-only in evidence/."
+    },
+    {
+      "at": "2026-08-15T04:31:00+03:00",
+      "kind": "build",
+      "title": "v1.2.4 · Resource Supervisor & Forensics",
+      "detail": "Added always-on CPU/RAM/pagefile/GPU/disk/network/process/sensor telemetry, provider isolation, verified cleanup, final cleanup in finally, Transformers heartbeat/timeouts, shared-runtime reuse/probe cache and Windows-safe atomic persistence."
+    },
+    {
+      "at": "2026-08-15T14:52:16+03:00",
+      "kind": "build",
+      "title": "v1.2.5 · Matrix Start & Preflight Reliability",
+      "detail": "Target-PC logs proved two real button clicks ended in slow HTTP 400 preflight. Fixed irrelevant recovery-volume blocking, moved preflight into visible PREPARING state, added persistent blockers and managed Ollama auto-pull for the explicitly selected model."
+    },
+    {
+      "at": "2026-08-15T16:53:28+03:00",
+      "kind": "evidence",
+      "title": "v1.2.6 target-PC 3×3 completed",
+      "detail": "Nine cells completed in 28m41s. The gate correctly exposed one Local Transformers HARD infrastructure failure (HTTP 500 / HARNESS_ERROR=1) while Ollama and LM Studio cells continued."
+    },
+    {
+      "at": "2026-08-15T17:25:00+03:00",
+      "kind": "build",
+      "title": "v1.2.8 · Reliability, Timing & Hardware Capacity Lab",
+      "detail": "Added correlation-aware HARNESS attribution, Matrix Timing 2.0, autonomous 135M→7B Capacity Ladder with LM Studio auto-download/GPU=max/estimate/cleanup, Sweet Spot scoring and credential-like command-line redaction."
+    },
+    {
+      "at": "2026-08-16T01:59:36+03:00",
+      "kind": "evidence",
+      "title": "v1.2.8 + Hot Server v1.0.2 · clean 3×3 release PASS",
+      "detail": "Target-PC matrix completed 9/9 in 22m37s with HARNESS_ERROR=0, incomplete traces=0 and verified final cleanup. LM Studio remained HOT/READY after model unload."
+    },
+    {
+      "at": "2026-08-16T05:38:59+03:00",
+      "kind": "finding",
+      "title": "Target-PC Capacity Lab heavy-model acquisition regression",
+      "detail": "3B never reached estimate/inference because native LM Studio download stalled at 22/1840 MB until timeout; 7B reached 50/4466 MB then failed. Bare-repo lms get fallback mis-resolved both models. No hardware-limit conclusion is valid from this run."
+    },
+    {
+      "at": "2026-08-16T09:30:00+03:00",
+      "kind": "build",
+      "title": "v1.2.9 · Resilient Model Acquisition",
+      "detail": "Adds bounded native download, explicit Hugging Face lms get, resumable GGUF fallback + unattended import, DOWNLOAD_FAIL semantics and provisional Sweet Spot when candidates are unmeasured. Requires Hot Server v1.0.2+."
+    }
+  ],
+  "plan": [
+    {
+      "priority": "P0",
+      "target": "target-PC v1.2.24",
+      "title": "Confirm stable 14-layer 7B profile",
+      "trigger": "fresh Capacity run",
+      "detail": "Re-run 1/2/3/7/14/21-layer STRICT ladder on isolated ports; confirm 14 layers without port collision and retain 21-layer Vulkan OOM as hardware-envelope evidence if reproduced.",
+      "fixed_at": "2026-08-17T17:25:00+03:00"
+    },
+    {
+      "priority": "P0",
+      "target": "Level 6 evidence",
+      "title": "Extended quality + reliability comparison",
+      "trigger": "after stable Capacity ladder",
+      "detail": "Run larger/repeated comparable benchmark for 3B and best 7B profile; measure repeated-run variance separately from single-run quality.",
+      "fixed_at": "2026-08-17T17:25:00+03:00"
+    },
+    {
+      "priority": "P1",
+      "target": "Local Model Chat",
+      "title": "Streaming and manual comparative trials",
+      "trigger": "after stable model selection",
+      "detail": "Add streaming, TTFT, tokens/s, stop-generation and side-by-side prompt comparison without changing formal benchmark evidence.",
+      "fixed_at": "2026-08-17T17:25:00+03:00"
+    },
+    {
+      "priority": "P2",
+      "target": "field",
+      "title": "Level 7 · Human productivity experiment",
+      "trigger": "when real human telemetry is available",
+      "detail": "Control vs AI developers with provenance, SRM/balance, CUPED/MDE, primary effect and quality guardrails.",
+      "fixed_at": "2026-08-17T17:25:00+03:00"
+    }
+  ]
+}

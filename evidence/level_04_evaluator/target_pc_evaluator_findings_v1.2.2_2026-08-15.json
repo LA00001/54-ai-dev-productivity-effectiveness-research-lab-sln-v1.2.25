@@ -1,0 +1,36 @@
+{
+  "evidence_type": "TARGET_PC_FINDING",
+  "captured_at": "2026-08-15T03:07:31+03:00",
+  "source_archive": "v1.2.2.zip",
+  "source_archive_sha256": "aa4e5b6cf47fc23e66ac1950d2b1ff708fefc29ef8a1ded6950e6f80fc361e4f",
+  "benchmark_id": "ai-df179aff13",
+  "provider": "lmstudio",
+  "model": "qwen2.5-1.5b-instruct",
+  "task_count": 12,
+  "profiles": [
+    "plain",
+    "engineering"
+  ],
+  "findings": [
+    {
+      "id": "EVAL-IMPORT-CONTRACT",
+      "severity": "measurement_bias",
+      "observation": "Model emitted from collections import Counter; v1.2.2 extractor removed import but retained Counter usage, producing NameError classified as TEST_FAIL.",
+      "required_fix": "Preserve contract violation separately from functional correctness; classify as CONTRACT_VIOLATION."
+    },
+    {
+      "id": "EVAL-TOPLEVEL-ASSERT",
+      "severity": "measurement_bias",
+      "observation": "Model emitted top-level hidden-test asserts; v1.2.2 executed them during module load and produced MODEL_FAIL before benchmark hidden tests.",
+      "required_fix": "Isolate requested function and never execute model-generated top-level demo/assert code."
+    },
+    {
+      "id": "EVAL-NON-MUTATION-GAP",
+      "severity": "coverage_gap",
+      "observation": "merge_intervals used intervals.sort(), violating Do not mutate input, yet v1.2.2 returned PASS because hidden tests did not check mutation.",
+      "required_fix": "Add input snapshot/non-mutation hidden assertions."
+    }
+  ],
+  "decision": "REOPEN_LEVEL_4_AND_REVALIDATE_LEVEL_5",
+  "claim": "Real inference remains proven; quality metrics from v1.2.2 are retained as history but are superseded for acceptance by evaluator v1.2.3 reruns."
+}

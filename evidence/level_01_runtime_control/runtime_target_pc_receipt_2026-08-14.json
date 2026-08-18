@@ -1,0 +1,13 @@
+{
+  "evidence_id": "L01-RUNTIME-20260814-001",
+  "level": 1,
+  "title": "Target-PC Ollama runtime receipt",
+  "observed_at": "2026-08-14T22:46:31+03:00",
+  "evidence_mode": "REAL_TARGET_PC_SCREENSHOT",
+  "provider": "Ollama",
+  "provider_status": "READY",
+  "model": "qwen2.5:1.5b",
+  "runtime_owner": "managed_by_ollama",
+  "screenshot": "target_pc_ollama_ready_2026-08-14.png",
+  "claim_boundary": "Proves that the primary Ollama provider and model were available on the target PC. It does not yet prove every optional provider/action in Runtime Control."
+}

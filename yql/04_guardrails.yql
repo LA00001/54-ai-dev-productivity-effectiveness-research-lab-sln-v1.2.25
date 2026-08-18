@@ -1,0 +1,20 @@
+-- Guardrail metrics: speed must not hide quality regressions
+
+$base = SELECT
+    cohort,
+    review_minutes,
+    rework_minutes,
+    defects_7d,
+    tests_failed
+FROM `//home/demo/ai_effectiveness/dev_tasks`
+WHERE event_date >= "2026-07-01";
+
+SELECT
+    cohort,
+    COUNT(*) AS tasks,
+    AVG(review_minutes) AS avg_review_minutes,
+    AVG(rework_minutes) AS avg_rework_minutes,
+    AVG(CAST(defects_7d AS Double)) AS defect_rate_7d,
+    AVG(CAST(tests_failed AS Double)) AS failed_test_rate
+FROM $base
+GROUP BY cohort;

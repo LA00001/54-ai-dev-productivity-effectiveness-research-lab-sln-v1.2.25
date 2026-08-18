@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Dev Productivity Effectiveness Research Lab</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">∆</div>
+      <div><strong>AI Effectiveness Lab</strong><small>Research · Statistics · YQL</small></div>
+    </div>
+    <nav id="nav">
+      <button class="nav active" data-tab="ai"><span>00</span> REAL AI Benchmark</button>
+      <button class="nav" data-tab="dashboard"><span>01</span> Executive Dashboard</button>
+      <button class="nav" data-tab="experiment"><span>02</span> Experiment Studio</button>
+      <button class="nav" data-tab="metrics"><span>03</span> Metric Catalog</button>
+      <button class="nav" data-tab="segments"><span>04</span> Segments & Bias</button>
+      <button class="nav" data-tab="power"><span>05</span> Power / MDE</button>
+      <button class="nav" data-tab="yql"><span>06</span> YQL Workbench</button>
+      <button class="nav" data-tab="monitoring"><span>07</span> Monitoring</button>
+      <button class="nav" data-tab="data"><span>08</span> Dataset & DQ</button>
+      <button class="nav" data-tab="evidence"><span>09</span> Interview Evidence</button>
+      <button class="nav acceptance-nav" data-tab="acceptance"><span>10</span> Acceptance Center</button>
+      <button class="nav maturity-nav" data-tab="maturity"><span>11</span> Pyramid & Guide</button>
+      <button class="nav logs-nav" data-tab="logs"><span>12</span> Logs & Diagnostics</button>
+      <button class="nav matrix-nav" data-tab="matrix"><span>13</span> 3×3 Release Matrix</button>
+      <button class="nav capacity-nav" data-tab="capacity"><span>14</span> Hardware Capacity Lab</button>
+      <button class="nav chat-nav" data-tab="chat"><span>15</span> Local Model Chat</button>
+      <button class="nav resources-nav" data-tab="resources"><span>16</span> Resource Supervisor</button>
+    </nav>
+    <div class="side-foot">
+      <div><span class="dot ok"></span><span id="server-status">server</span></div>
+      <div id="version">v1.2.25</div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div><h1 id="page-title">REAL AI Benchmark</h1><p id="page-subtitle">Настоящая локальная LLM → Python-код → safety gate → unit tests → измеримые quality/latency.</p></div>
+      <div class="top-actions"><button class="btn ghost" id="refresh">Обновить</button></div>
+    </header>
+
+    <section class="tab active" id="tab-ai">
+      <div class="source-banner real"><b>DATA SOURCE · REAL LOCAL LLM BENCHMARK</b><span>Здесь модель действительно выполняет coding-задачи. Никаких синтетических AI-результатов.</span></div>
+      <div class="grid form-grid">
+        <article class="panel sticky-panel">
+          <div class="panel-head"><h2>AI runtime</h2><span class="chip real-chip">REAL AI</span></div>
+          <div id="ai-provider-status" class="runtime-provider-grid"><div class="muted">Проверяю Transformers / Ollama / LM Studio…</div></div>
+          <div class="runtime-toolbar"><button class="btn ghost small" id="runtime-refresh" type="button">Обновить доступность</button><span id="runtime-checked" class="muted">ещё не проверено</span></div>
+          <label>Provider<select id="ai-provider"><option value="transformers">Local Transformers Hot Server</option><option value="ollama">Ollama</option><option value="lmstudio">LM Studio</option></select></label>
+          <label>Model<input id="ai-model" value="HuggingFaceTB/SmolLM2-135M-Instruct"></label>
+          <label>Transformers backend<select id="ai-backend"><option value="directml">DirectML GPU</option><option value="cpu">CPU (explicit)</option></select></label><div id="ai-runtime-note" class="note runtime-note">Этот selector применяется только к Local Transformers.</div>
+          <label>Tasks<select id="ai-tasks"><option value="4">4 · quick smoke</option><option value="6">6 · standard</option><option value="12" selected>12 · full suite</option></select></label>
+          <label>Max new tokens<input id="ai-max-tokens" type="number" value="220" min="64" max="768"></label>
+          <label class="check"><input id="ai-ab" type="checkbox" checked> A/B: plain prompt vs engineering prompt</label>
+          <label class="check"><input id="ai-download" type="checkbox"> Разрешить скачивание модели, если её нет в HF cache</label>
+          <button class="btn wide" id="run-ai-benchmark">Запустить НАСТОЯЩИЙ AI benchmark</button>
+          <div class="note">Все install/start/pull/stop операции запускаются кнопками этой панели. Внешние .cmd для AI runtime не нужны. Local Transformers вынесен в отдельный проект №52 и постоянно живущий localhost API :8152; главный проект не импортирует torch/transformers. Ollama/LM Studio также управляются через свои API.</div>
+        </article>
+        <article class="panel"><div class="panel-head"><h2>Real AI output</h2><span id="ai-run-status" class="chip">not run</span></div><div id="ai-output" class="empty">Выбери доступный provider и запусти benchmark. Модель сгенерирует Python-код, который реально будет проверен unit tests.</div></article>
+      </div>
+      <article class="panel runtime-events-panel"><div class="panel-head"><div><h2>Runtime control events</h2><p>Install/start/repair progress и timestamps прямо в проекте.</p></div><span id="runtime-job-badge" class="chip">idle</span></div><div id="runtime-job-log" class="runtime-job-log"><div class="muted">Операции runtime ещё не запускались.</div></div></article>
+      <article class="panel"><div class="panel-head"><h2>Per-task execution trace</h2><span class="chip">model → code → sandbox → tests</span></div><div class="table-wrap"><table><thead><tr><th>Task</th><th>Profile</th><th>Difficulty</th><th>Tests</th><th>Safety</th><th>Latency</th><th>Result taxonomy</th><th>Details</th></tr></thead><tbody id="ai-trace"><tr><td colspan="8" class="muted">No real AI run yet.</td></tr></tbody></table></div></article>
+      <article class="panel"><div class="panel-head"><h2>Evaluator diagnostics</h2><span class="chip real-chip">v1.2.25 DIRECT-STRICT ROUTED</span></div><div class="grid two"><div class="claim goodbox"><b>Measurement-bias hardening</b><p>Выполняется только запрошенная функция. Safe <code>lambda</code> разрешена. Imports и лишний top-level demo/assert код фиксируются как <code>CONTRACT_VIOLATION</code>; model-generated assertions больше не исполняются.</p></div><div class="claim warnbox"><b>Failure taxonomy</b><p>PASS · TEST_FAIL · CONTRACT_VIOLATION · SAFETY_BLOCK · PARSE_FAIL · TIMEOUT · MODEL_FAIL · HARNESS_ERROR. Для non-mutation задач hidden tests отдельно ловят <code>INPUT_MUTATION</code>.</p></div></div></article>
+      <article class="panel"><div class="panel-head"><h2>Claim boundary</h2><span class="chip">research honesty</span></div><div class="grid two"><div class="claim goodbox"><b>Можно утверждать</b><p>Как конкретная LLM справилась с coding suite: pass rate, unit-test coverage, latency, safety failures и A/B prompt-profile effect.</p></div><div class="claim warnbox"><b>Нельзя утверждать только по benchmark</b><p>Что реальные разработчики стали быстрее на X%. Для этого ниже есть импорт настоящего human control-vs-AI эксперимента.</p></div></div></article>
+    </section>
+
+    <section class="tab" id="tab-dashboard">
+      <div id="dashboard-source" class="source-banner synthetic"><b>DATA SOURCE · SYNTHETIC RCT</b><span>Методологический стенд. Эти цифры не являются результатом работы локальной LLM.</span></div>
+      <div class="hero-grid">
+        <article class="hero-card accent"><div class="eyebrow">Decision gate</div><div class="verdict" id="verdict">—</div><p id="rationale">—</p></article>
+        <article class="hero-card"><div class="eyebrow">Primary metric</div><div class="big" id="uplift">—</div><p>cycle time directional uplift</p></article>
+        <article class="hero-card"><div class="eyebrow">Permutation p-value</div><div class="big" id="pvalue">—</div><p>non-parametric randomization evidence</p></article>
+        <article class="hero-card"><div class="eyebrow">CUPED</div><div class="big" id="cuped">—</div><p>variance reduction</p></article>
+      </div>
+      <div class="grid two">
+        <article class="panel"><div class="panel-head"><h2>Primary effect</h2><span class="chip">Control vs AI</span></div><div id="primary-bars" class="bar-chart"></div><div id="primary-detail" class="micro-grid"></div></article>
+        <article class="panel"><div class="panel-head"><h2>Experiment validity</h2><span class="chip">SRM + balance</span></div><div id="balance"></div></article>
+      </div>
+      <div class="grid two">
+        <article class="panel"><div class="panel-head"><h2>Dataset footprint</h2><span class="chip" id="dataset-source-chip">synthetic reproducible</span></div><div id="dataset-cards" class="micro-grid"></div></article>
+        <article class="panel"><div class="panel-head"><h2>Recent effect trend</h2><span class="chip">21 days</span></div><div id="trend" class="spark"></div></article>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-experiment">
+      <div class="grid form-grid">
+        <article class="panel sticky-panel">
+          <div class="panel-head"><h2>Run preregistered analysis</h2><span class="chip">reproducible</span></div>
+          <label>Analysis mode<select id="exp-mode"><option value="decision">Decision gate: primary + guardrails</option><option value="metric">Single metric deep dive</option></select></label>
+          <label>Metric<select id="exp-metric"></select></label>
+          <label>Bootstrap / permutation iterations<input id="exp-iterations" type="number" value="1000" min="200" max="5000" step="100"></label>
+          <button class="btn wide" id="run-experiment">Запустить эксперимент</button>
+          <div class="note">Primary: cycle time. Guardrails: review latency, defects, quality score. Verdict не строится только на p-value.</div>
+        </article>
+        <article class="panel"><div class="panel-head"><h2>Analysis output</h2><span id="exp-duration" class="chip">not run</span></div><div id="experiment-output" class="empty">Запусти анализ — здесь появятся effect size, CI, p-value, CUPED и решение.</div></article>
+      </div>
+      <article class="panel"><div class="panel-head"><h2>Experiment history</h2><span class="chip">local JSONL</span></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Source</th><th>Mode</th><th>Metric</th><th>Iterations</th><th>Duration</th><th>Created</th></tr></thead><tbody id="history-body"></tbody></table></div></article>
+    </section>
+
+    <section class="tab" id="tab-metrics">
+      <article class="panel"><div class="panel-head"><div><h2>Metric contract</h2><p>У каждой метрики есть физический смысл, направление улучшения и роль primary/guardrail/diagnostic.</p></div></div><div id="metric-grid" class="metric-grid"></div></article>
+    </section>
+
+    <section class="tab" id="tab-segments">
+      <div class="grid two">
+        <article class="panel"><div class="panel-head"><h2>Heterogeneous treatment effect</h2><span class="chip">cycle time</span></div><div class="row-controls"><select id="segment-by"><option value="complexity">Complexity</option><option value="team">Team</option><option value="task_type">Task type</option></select><button id="load-segment" class="btn small">Пересчитать</button></div><div id="segment-bars" class="bar-chart"></div></article>
+        <article class="panel"><div class="panel-head"><h2>Bias diagnostics</h2><span class="chip">composition + heterogeneity</span></div><div id="bias-output"></div></article>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-power">
+      <div class="grid two">
+        <article class="panel"><div class="panel-head"><h2>MDE calculator</h2><span class="chip">α=.05 · power=.80</span></div><label>Metric<select id="power-metric"></select></label><label>N per group<input id="power-n" type="number" value="3000" min="20" step="20"></label><button class="btn wide" id="calc-power">Рассчитать</button></article>
+        <article class="panel"><div class="panel-head"><h2>Detectable effect</h2><span class="chip">normal approximation</span></div><div id="power-output" class="empty">Выбери метрику и размер группы.</div></article>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-yql">
+      <div class="grid yql-grid">
+        <article class="panel"><div class="panel-head"><h2>YQL examples</h2><span class="chip">public syntax</span></div><div id="yql-catalog" class="file-list"></div></article>
+        <article class="panel"><div class="panel-head"><h2>Query workbench</h2><span id="yql-score" class="chip">lint —</span></div><textarea id="yql-editor" spellcheck="false"></textarea><div class="row-controls"><button class="btn small" id="analyze-yql">Analyze query</button><span class="muted">Static lint, not a fake cluster execution.</span></div><div id="yql-findings"></div></article>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-monitoring">
+      <div class="hero-grid compact"><article class="hero-card"><div class="eyebrow">Complexity PSI</div><div class="big" id="psi">—</div><p>composition drift</p></article><article class="hero-card"><div class="eyebrow">Alerts</div><div class="big" id="alert-count">—</div><p>current monitor state</p></article></div>
+      <div class="grid two"><article class="panel"><div class="panel-head"><h2>Effect over time</h2><span class="chip">daily</span></div><div id="monitor-trend" class="spark large"></div></article><article class="panel"><div class="panel-head"><h2>Alerts</h2><span class="chip">guardrails</span></div><div id="alerts"></div></article></div>
+    </section>
+
+    <section class="tab" id="tab-data">
+      <div class="grid two"><article class="panel"><div class="panel-head"><h2>Synthetic dataset generator</h2><span class="chip">methodology only</span></div><label>Rows<input id="data-rows" type="number" value="6000" min="800" max="50000" step="200"></label><label>Seed<input id="data-seed" type="number" value="20260814"></label><button class="btn wide" id="regenerate">Сгенерировать заново</button><div class="note">CSV автоматически сохраняется в managed local data directory. Git остаётся чистым.</div></article><article class="panel"><div class="panel-head"><h2>Data quality summary</h2><span class="chip">schema contract</span></div><div id="dq-summary"></div></article></div>
+      <article class="panel"><div class="panel-head"><h2>REAL human experiment import</h2><span class="chip real-chip">CONTROL vs AI</span></div><p class="muted">CSV required: task_id, cohort, cycle_minutes. Optional: event_date, developer_id, team, task_type, complexity, pre_cycle_minutes, review_minutes, rework_minutes, defects_7d, tests_failed, pr_size_lines, ai_* and satisfaction.</p><input id="human-file" type="file" accept=".csv,text/csv"><button class="btn small" id="import-human">Импортировать как REAL_HUMAN_IMPORT</button><div id="human-import-result" class="note">После импорта Executive Dashboard и Experiment Studio считают уже этот dataset и явно маркируют источник.</div></article>
+      <article class="panel"><div class="panel-head"><h2>Preview</h2><span class="chip">first rows</span></div><div class="table-wrap"><table><thead id="preview-head"></thead><tbody id="preview-body"></tbody></table></div></article>
+    </section>
+
+    <section class="tab" id="tab-evidence">
+      <div class="evidence-grid">
+        <article class="evidence"><span>Real AI</span><h3>Executable AI evaluation</h3><p>Local Transformers/DirectML, Ollama or LM Studio → generated Python → safety gate → hidden unit tests → latency/pass telemetry.</p></article>
+        <article class="evidence"><span>Python</span><h3>Reliable research backend</h3><p>stdlib-only core, typed dataclasses, deterministic generation, tests, API and export.</p></article>
+        <article class="evidence"><span>Statistics</span><h3>Effect, not vanity metrics</h3><p>Bootstrap CI, permutation test, CUPED, Hedges g, SRM, MDE and balance diagnostics.</p></article>
+        <article class="evidence"><span>YQL</span><h3>Big-data query thinking</h3><p>YQL examples, window functions, staged filtering and a static optimization linter.</p></article>
+        <article class="evidence"><span>Hypotheses</span><h3>Formulation → calculation → conclusion</h3><p>Primary metric + guardrails + decision gate + experiment history.</p></article>
+        <article class="evidence"><span>Bias</span><h3>Segment-aware evaluation</h3><p>Heterogeneous effects, composition comparison and Simpson-risk diagnostics.</p></article>
+        <article class="evidence"><span>Monitoring</span><h3>Metric lifecycle</h3><p>Daily trend, PSI drift and alerts instead of a one-shot notebook.</p></article>
+      </div>
+      <article class="panel"><h2>What this project does not claim</h2><p class="muted">Synthetic RCT is explicitly marked and is not presented as real AI evidence. REAL AI Benchmark executes a local model. Human causal claims require imported/field telemetry. Local YQL lint/examples, not access to Yandex internal clusters. Statistical methods are transparent educational/research implementations; production decisions require domain review, experiment governance and real telemetry.</p></article>
+    </section>
+
+    <section class="tab" id="tab-acceptance">
+      <div class="source-banner real"><b>STRICT ACCEPTANCE · EMBEDDED EVIDENCE</b><span>Закрытие уровня = VALIDATED + evidence внутри проекта + корректный SHA-256. Без файла доказательства зелёного статуса быть не может.</span></div>
+      <div class="acceptance-summary" id="acceptance-summary"></div>
+      <article class="panel acceptance-policy-panel">
+        <div class="panel-head"><div><h2>Правило закрытия</h2><p>Это Definition of Done для всей пирамиды.</p></div><span class="chip real-chip">STRICT GATE</span></div>
+        <div id="acceptance-policy" class="acceptance-policy-grid"></div>
+      </article>
+      <div id="acceptance-levels" class="acceptance-levels"><div class="muted">Загружаю Acceptance Center…</div></div>
+    </section>
+
+    <section class="tab" id="tab-maturity">
+      <div class="source-banner real"><b>PYRAMID & GUIDE · LIVE v1.2.25</b><span>Формальные статусы берутся из Acceptance Center, а текущие Capacity/Local Chat evidence подтягиваются live.</span></div><div id="maturity-live" class="maturity-live-evidence"><div class="muted">Загрузка live operational evidence…</div></div>
+      <article class="panel maturity-pyramid-panel">
+        <div class="panel-head"><div><h2 id="maturity-title">Пирамида 1–8</h2><p id="maturity-subtitle">Загрузка…</p></div><span id="maturity-version" class="chip">v—</span></div>
+        <div id="maturity-pyramid" class="maturity-pyramid"></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><div><h2>Подробное описание уровней</h2><p>Что доказываем, чем закрываем, чего уровень не доказывает и куда идём дальше.</p></div><span class="chip">1 → 8</span></div>
+        <div id="maturity-guide" class="maturity-guide"></div>
+      </article>
+      <div class="grid two maturity-checkpoints">
+        <article class="panel">
+          <div class="panel-head"><div><h2>Сделано · история изменений</h2><p>С датой и временем по Москве.</p></div><span class="chip good">HISTORY</span></div>
+          <div id="maturity-history" class="timeline"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><h2>Предстоит · план изменений</h2><p>Приоритет, целевая версия и триггер начала.</p></div><span class="chip warn">PLAN</span></div>
+          <div id="maturity-plan" class="roadmap-plan"></div>
+        </article>
+      </div>
+      <article class="panel">
+        <div class="panel-head"><div><h2>Runtime acceptance ledger</h2><p>Последние install/start/pull/stop jobs автоматически попадают сюда с timestamps.</p></div><span class="chip">live</span></div>
+        <div id="maturity-runtime-jobs" class="runtime-job-log"><div class="muted">Нет runtime jobs.</div></div>
+      </article>
+    </section>
+
+    <section class="tab" id="tab-logs">
+      <div class="source-banner real"><b>DEEP OBSERVABILITY · ALWAYS ON</b><span>Логи пишутся автоматически в LocalAppData во время всей работы. Никакая кнопка для сохранения не требуется.</span></div>
+      <div class="hero-grid compact">
+        <article class="hero-card"><div class="eyebrow">Session</div><div class="big handoff-small" id="log-session">—</div><p>единый run/session id</p></article>
+        <article class="hero-card"><div class="eyebrow">Application events</div><div class="big" id="log-app-count">—</div><p>structured JSONL</p></article>
+        <article class="hero-card"><div class="eyebrow">HTTP + UI events</div><div class="big" id="log-http-ui-count">—</div><p>requests and user actions</p></article>
+        <article class="hero-card"><div class="eyebrow">Errors</div><div class="big" id="log-error-count">—</div><p>full traceback stream</p></article>
+      </div>
+      <article class="panel">
+        <div class="panel-head"><div><h2>Тихое автоматическое логирование</h2><p>Для технического разбора достаточно заархивировать session-папку из LocalAppData.</p></div><span class="chip real-chip">AUTO</span></div>
+        <div class="logging-path"><b>Текущая session-папка</b><code id="log-session-path">—</code></div>
+        <div class="logging-map">
+          <div><b>benchmarks/</b><span>frozen config, exact prompts, raw responses, isolated generated .py, contract findings, hidden tests, A/B statistics, runtime</span></div>
+          <div><b>matrices/</b><span>3×3 matrix.json, Timing 2.0, events.jsonl, REPORT.md и 9 cell receipts</span></div>
+          <div><b>capacity-labs/</b><span>7B recovery profiles + 3B control + baselines, load/estimate timings, quality/resource receipts, machine profile и sweet-spot report</span></div>
+          <div><b>runtime/</b><span>jobs, progress, команды, stdout/stderr, start/pull/install/stop</span></div>
+          <div><b>http/ + ui/</b><span>API requests, durations, status codes, navigation/actions</span></div>
+          <div><b>experiments/ + datasets/</b><span>статистика, provenance и dataset snapshot</span></div>
+          <div><b>system/ + errors/</b><span>environment, acceptance, runtime state и full tracebacks</span></div>
+          <div><b>resources/</b><span>CPU/RAM/pagefile/GPU/disk/network/process/temperature samples, safety events, cleanup receipts and per-scope summaries</span></div>
+        </div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><div><h2>Logging completeness</h2><p>Если нужный поток остаётся нулевым после соответствующего действия — это дефект логирования.</p></div><button class="btn ghost small" id="refresh-logging" type="button">Обновить</button></div>
+        <div id="logging-streams" class="logging-streams"></div>
+      </article>
+    </section>
+
+
+    <section class="tab" id="tab-matrix">
+      <div class="source-banner real"><b>FAST RELEASE GATE · 3 RUNTIMES × 3 SUITES</b><span>Девять ячеек идут строго по очереди: CORE → CONTRACT → HARD для каждой модели. Это быстрый cross-model smoke нового билда, не замена полному Level 6 benchmark.</span></div>
+      <div class="grid form-grid">
+        <article class="panel sticky-panel">
+          <div class="panel-head"><div><h2>Matrix setup</h2><p>Одна модель в памяти/нагрузке за раз.</p></div><span class="chip real-chip">SEQUENTIAL</span></div>
+          <div class="matrix-model-editor">
+            <div class="matrix-model-row"><b>Local Transformers Hot Server</b><span class="chip">:8152 API</span><input id="matrix-model-1" value="HuggingFaceTB/SmolLM2-135M-Instruct"></div>
+            <div class="matrix-model-row"><b>Ollama</b><span class="chip">ollama</span><input id="matrix-model-2" value="qwen2.5-coder:1.5b"></div>
+            <div class="matrix-model-row"><b>LM Studio</b><span class="chip">lmstudio</span><input id="matrix-model-3" value="qwen2.5-1.5b-instruct"></div>
+          </div>
+          <label>Max new tokens<input id="matrix-max-tokens" type="number" value="220" min="64" max="768"></label>
+          <button class="btn wide" id="matrix-start">Запустить 3×3 Release Matrix</button>
+          <button class="btn ghost wide hidden" id="matrix-stop">Остановить после текущей ячейки</button>
+          <div id="matrix-preflight" class="matrix-preflight hidden"></div>
+          <div class="note">Matrix сама проверит runtime/ресурсы, при необходимости автоматически подтянет выбранную Ollama-модель и запишет все 9 cell receipts в <code>logs/.../matrices/</code>.</div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><h2>Matrix status</h2><p id="matrix-progress-text">Ещё не запускалась.</p></div><span id="matrix-status" class="chip">not run</span></div>
+          <div class="matrix-timing-strip" id="matrix-timing"><div><span>START</span><b>—</b></div><div><span>FINISH</span><b>—</b></div><div><span>TOTAL</span><b>—</b></div><div><span>ACTIVE CELLS</span><b>—</b></div><div><span>OVERHEAD</span><b>—</b></div></div>
+          <div class="matrix-board" id="matrix-board"><div class="empty">После запуска здесь появятся Local Transformers / Ollama / LM Studio × CORE / CONTRACT / HARD.</div></div>
+          <div id="matrix-summary" class="matrix-summary"></div>
+        </article>
+      </div>
+      <article class="panel">
+        <div class="panel-head"><div><h2>Что проверяют колонки</h2><p>Три разных типа риска одного и того же evaluator/build.</p></div><span class="chip">FROZEN SUITES</span></div>
+        <div class="grid three matrix-suite-guide">
+          <div><b>CORE QUALITY</b><p>Базовая correctness: нормализация, moving average, latency buckets, stable partition.</p></div>
+          <div><b>CONTRACT & EVALUATOR</b><p>Imports, exact function contract, non-mutation, schema/aggregation. Здесь ловятся measurement-bias regressions.</p></div>
+          <div><b>HARD / EDGE</b><p>Сложные алгоритмические/edge задачи: rolling window, retry cap, ranges, balanced chunks.</p></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="tab" id="tab-capacity">
+      <div class="source-banner real"><b>HARDWARE CAPACITY LAB · 14B THREE-QUANT MATRIX · Q2 / Q3 / Q4</b><span>Новый верхний этаж: официальные Qwen2.5-Coder 14B GGUF Q2_K / Q3_K_M / Q4_K_M скачиваются и SHA-256 проверяются отдельно. Каждая квантизация проходит STRICT ladder 0 → 1 → 2 → 5 → 12 → 24 → 36 GPU layers + ctx512 recovery. Все стадии, реальные настройки, GPU/RAM, benchmark и failure class показываются прямо здесь.</span></div>
+      <div class="grid form-grid capacity-layout">
+        <article class="panel sticky-panel">
+          <div class="panel-head"><div><h2>14B Three-Quant Capacity Ladder</h2><p>Основной запуск: три официальных 14B GGUF последовательно. FULL-режим дополнительно повторяет PROVEN 7B RECOVERY MATRIX и reference baselines.</p></div><span class="chip real-chip">AUTONOMOUS</span></div>
+          <div class="capacity-flow"><span>14B Q2_K · 5.77 GB</span><i>→</i><span>0/1/2/5/12/24/36 layers</span><i>→</i><span>Q3_K_M · 7.34 GB</span><i>→</i><span>same ladder</span><i>→</i><span>Q4_K_M · 8.99 GB</span><i>→</i><span>same ladder</span><i>→</i><span>3B CONTROL</span></div><div class="note"><b>Три 14B GGUF вместе:</b> 22,097,811,648 bytes (~20.58 GiB). Никаких искусственных “5% диска” или жирного GB-reserve: если файл отсутствует, guard сравнивает его точный ожидаемый размер с реально свободными байтами; уже verified GGUF переиспользуется.</div>
+          <label>Legacy/FULL context<input id="capacity-context" type="number" value="2048" min="512" max="32768" step="256"></label><div class="note">14B profiles используют фиксированный исследовательский контекст: <b>ctx 1024</b>; отдельный recovery-профиль — <b>ctx 512</b>.</div>
+          <label>Max new tokens<input id="capacity-max-tokens" type="number" value="220" min="64" max="768"></label>
+          <button class="btn wide capacity-run" id="capacity-start">RUN 14B · Q2_K → Q3_K_M → Q4_K_M</button><button class="btn ghost wide" id="capacity-start-full">RUN FULL · 7B → 14B ×3 → 3B → REFERENCES</button>
+          <button class="btn ghost wide hidden" id="capacity-pause">Пауза скачивания</button>
+          <button class="btn ghost wide hidden" id="capacity-stop">Остановить после текущей операции</button>
+          <div class="note"><b>14B Three-Quant Matrix:</b> Q2_K (5.77 GB), Q3_K_M (7.34 GB) и Q4_K_M (8.99 GB) берутся из официального Qwen repository. Каждый GGUF имеет pinned SHA-256, скачивается/проверяется один раз и переиспользуется во всех режимах своей зоны. Для каждого профиля подробно фиксируются DOWNLOAD → VERIFY/REGISTER → LOAD → HEALTH → BENCHMARK → CLEANUP, requested/observed config, GPU/RAM, latency, quality и failure class. STRICT: KV→RAM, parallel=1, batch 64/32, mlock OFF, fit OFF. PROVEN 7B RECOVERY MATRIX сохранена и доступна через FULL-режим.</div><div class="note"><b>FULL compatibility:</b> PROVEN 7B RECOVERY MATRIX сохраняет MEMORY TUNED и завершается через 3B CONTROL BASELINE + reference models.</div>
+          <div class="claim warnbox"><b>Claim boundary</b><p>Capacity Lab показывает operational capacity конкретной машины. Это не доказательство ускорения реальных разработчиков и само по себе не закрывает Level 6.</p></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><h2>Live machine capability profile</h2><p id="capacity-progress-text">Ещё не запускался.</p></div><span id="capacity-status" class="chip">not run</span></div>
+          <div class="capacity-timing" id="capacity-timing"><div><span>START</span><b>—</b></div><div><span>FINISH</span><b>—</b></div><div><span>TOTAL</span><b>—</b></div><div><span>CURRENT</span><b>idle</b></div></div>
+          <div id="capacity-machine" class="machine-profile"><div class="muted">Machine profile появится при старте.</div></div>
+          <div id="capacity-ladder" class="capacity-ladder"><div class="empty">14B Q2/Q3/Q4 Three-Quant Matrix → 3B Control</div></div>
+        </article>
+      </div>
+      <div class="grid two capacity-bottom">
+        <article class="panel"><div class="panel-head"><div><h2>Operational Selection</h2><p>Quality first: Best Quality / Reliability / Speed / Efficiency / Best 7B / Recommended Daily.</p></div><span class="chip">MODEL SELECTION PRE-STAGE</span></div><div id="capacity-selection" class="capacity-selection"><div class="muted">После завершения появится best quality / best speed / recommended.</div></div></article>
+        <article class="panel"><div class="panel-head"><div><h2>Safety & lifecycle proof</h2><p>Каждая ступень освобождает model worker / RAM / GPU перед следующей. RAM/disk pressure измеряется, но не блокирует cached-model load.</p></div><span class="chip real-chip">RESOURCE RECEIPTS</span></div><div class="logging-map"><div><b>Preflight</b><span>provider isolation + telemetry · RAM/disk never block cached-model load</span></div><div><b>Load</b><span>requested AUTO/MAX/ratio/OFF + real load lifetime + engine exit</span></div><div><b>Workload</b><span>CORE frozen tasks + correlation id</span></div><div><b>Cleanup</b><span>unload + process/memory release verification</span></div></div></article>
+      </div>
+    </section>
+
+    <section class="tab local-chat-page" id="tab-chat">
+      <div class="source-banner real"><b>LOCAL MODEL CHAT · DIRECT STRICT LLAMA.CPP</b><span>Живой чат с локальной GGUF-моделью. Настройки загрузки видимы и управляются вручную; модель остаётся запущенной между сообщениями, пока вы её не остановите.</span></div>
+      <div class="grid local-chat-layout">
+        <article class="panel local-chat-control sticky-panel">
+          <div class="panel-head"><div><h2>Model runtime</h2><p>Можно взять проверенный Capacity-профиль или задать параметры вручную.</p></div><span id="chat-runtime-chip" class="chip">STOPPED</span></div>
+          <label>Preset<select id="chat-preset"><option value="7b-50">7B · ~50% layers · STRICT · proven</option></select></label>
+          <label>LM Studio model<select id="chat-model"><option value="">Проверяю локальные модели…</option></select></label>
+          <div class="chat-load-grid">
+            <label>GPU layers<input id="chat-gpu-layers" type="number" value="14" min="0" max="999"></label>
+            <label>Context<input id="chat-context" type="number" value="2048" min="256" max="32768" step="256"></label>
+            <label>Batch<input id="chat-batch" type="number" value="128" min="16" max="2048"></label>
+            <label>uBatch<input id="chat-ubatch" type="number" value="64" min="8" max="2048"></label>
+            <label>Parallel<input id="chat-parallel" type="number" value="1" min="1" max="4"></label>
+            <label>Threads<input id="chat-threads" type="number" value="4" min="1" max="64"></label>
+          </div>
+          <div class="chat-checks">
+            <label class="check"><input id="chat-flash" type="checkbox" checked> Flash Attention</label>
+            <label class="check"><input id="chat-kv-gpu" type="checkbox"> KV cache → GPU</label>
+            <label class="check"><input id="chat-mlock" type="checkbox"> mlock</label>
+          </div>
+          <label>Memory fit<select id="chat-fit"><option value="off" selected>OFF · exact layers</option><option value="on">ON · llama.cpp fit</option></select></label>
+          <label>Dedicated port<input id="chat-port" type="number" value="12345" min="1024" max="65535"></label>
+          <button class="btn wide" id="chat-start">Запустить / применить настройки</button>
+          <button class="btn ghost wide" id="chat-stop">Остановить модель</button>
+          <div class="note"><b>Важно:</b> GPU layers — число слоёв модели на GPU, а не лимит процента загрузки GPU. Для проверенного 7B-профиля: 14 layers, KV→RAM, batch 128/64, parallel 1.</div>
+          <div id="chat-runtime-detail" class="chat-runtime-detail"><div class="muted">Модель не запущена.</div></div>
+        </article>
+
+        <article class="panel local-chat-main">
+          <div class="panel-head"><div><h2>Direct AI Chat</h2><p>Один OpenAI-compatible chat/completions вызов к выбранному локальному llama-server. Без benchmark-шаблонов и без скрытого fallback.</p></div><span id="chat-health-chip" class="chip">OFFLINE</span></div>
+          <details class="chat-generation-settings" open>
+            <summary>Generation settings</summary>
+            <div class="chat-generation-grid">
+              <label class="chat-system-prompt">System prompt<textarea id="chat-system" rows="3">Всегда отвечай на русском языке, естественно и по существу. Технические названия можно оставлять на английском.</textarea></label>
+              <label>Temperature<input id="chat-temperature" type="number" value="0.20" min="0" max="2" step="0.05"></label>
+              <label>Top P<input id="chat-top-p" type="number" value="0.90" min="0.01" max="1" step="0.05"></label>
+              <label>Max tokens<input id="chat-max-tokens" type="number" value="512" min="1" max="4096"></label>
+              <label>Seed<input id="chat-seed" type="number" placeholder="random"></label>
+              <button class="btn ghost" id="chat-clear" type="button">Новый чат / очистить историю</button>
+            </div>
+          </details>
+          <div id="chat-messages" class="local-chat-messages"><div class="local-chat-empty">Запусти модель слева и отправь ей любой вопрос.</div></div>
+          <div class="local-chat-compose">
+            <textarea id="chat-message" rows="3" placeholder="Напишите сообщение модели…"></textarea>
+            <button class="btn" id="chat-send" disabled>Отправить</button>
+          </div>
+          <div id="chat-turn-meta" class="muted chat-turn-meta">Ctrl+Enter — отправить · история передаётся модели в следующих сообщениях.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-resources">
+      <div class="source-banner real"><b>RESOURCE SUPERVISOR · ALWAYS ON</b><span>CPU / RAM / pagefile / GPU / disk / network / processes / thermal sensors. Автологирование + preflight + isolation + cleanup + safety guard.</span></div>
+      <div class="hero-grid compact resource-hero">
+        <article class="hero-card"><div class="eyebrow">Safety</div><div class="big" id="res-safety">—</div><p id="res-safety-note">waiting for sample</p></article>
+        <article class="hero-card"><div class="eyebrow">CPU</div><div class="big" id="res-cpu">—</div><p>host utilization</p></article>
+        <article class="hero-card"><div class="eyebrow">RAM</div><div class="big" id="res-ram">—</div><p id="res-ram-note">available</p></article>
+        <article class="hero-card"><div class="eyebrow">GPU</div><div class="big" id="res-gpu">—</div><p id="res-gpu-note">engine / process memory</p></article>
+        <article class="hero-card"><div class="eyebrow">Disk I/O</div><div class="big" id="res-disk">—</div><p id="res-disk-note">read + write</p></article>
+        <article class="hero-card"><div class="eyebrow">Network</div><div class="big" id="res-net">—</div><p>host total throughput</p></article>
+        <article class="hero-card"><div class="eyebrow">Temperature</div><div class="big" id="res-temp">—</div><p id="res-temp-source">sensor source</p></article>
+        <article class="hero-card"><div class="eyebrow">Active scope</div><div class="big handoff-small" id="res-scope">idle</div><p id="res-stage">no AI workload</p></article>
+      </div>
+      <article class="panel resource-owners-panel">
+        <div class="panel-head"><div><h2>Куда ушли ресурсы</h2><p>Агрегация по runtime/process owner: CPU, RAM, GPU memory, disk I/O и TCP ownership.</p></div><span class="chip">OWNER ATTRIBUTION</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Owner</th><th>PIDs</th><th>CPU</th><th>RAM</th><th>GPU</th><th>GPU mem</th><th>Disk I/O</th><th>TCP</th></tr></thead><tbody id="res-owners"><tr><td colspan="8" class="muted">Нет sample.</td></tr></tbody></table></div>
+      </article>
+      <div class="grid two">
+        <article class="panel">
+          <div class="panel-head"><div><h2>AI-related processes</h2><p>RAM, I/O и GPU memory/utilization по PID там, где Windows counters дают привязку.</p></div><span class="chip">FORENSICS</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Process</th><th>PID</th><th>CPU</th><th>RAM</th><th>GPU</th><th>GPU mem</th><th>Disk I/O</th><th>TCP</th></tr></thead><tbody id="res-processes"><tr><td colspan="8" class="muted">Нет sample.</td></tr></tbody></table></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><h2>Thermal / hardware sensors</h2><p>LibreHardwareMonitor/OpenHardwareMonitor → ACPI fallback. Недоступный датчик = UNAVAILABLE.</p></div><span class="chip" id="res-thermal-chip">UNAVAILABLE</span></div>
+          <div id="res-sensors" class="logging-streams"><div class="muted">Нет sensor sample.</div></div>
+        </article>
+      </div>
+      <div class="grid two">
+        <article class="panel">
+          <div class="panel-head"><div><h2>Protection policy</h2><p>Software guardrail поверх штатного thermal throttling/firmware.</p></div><span class="chip real-chip">AUTO</span></div>
+          <div id="res-policy" class="logging-map"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><h2>Automatic lifecycle</h2><p>Никаких обязательных ручных unload после тестов.</p></div><span class="chip good">FINALLY</span></div>
+          <div class="note resource-lifecycle"><b>PRECHECK</b> → isolate non-target runtimes → run → continuous telemetry → release target → verify cleanup → final release-all on stop/error/shutdown.</div>
+          <div class="logging-path"><b>Resource logs</b><code id="res-log-path">—</code></div>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="ai-detail-modal" class="modal hidden" aria-hidden="true">
+  <div class="modal-backdrop" data-close-ai-detail></div>
+  <article class="modal-card">
+    <div class="panel-head"><div><div class="eyebrow">REAL AI TRACE</div><h2 id="ai-detail-title">Task details</h2></div><button class="btn ghost small" id="ai-detail-close">Закрыть</button></div>
+    <div id="ai-detail-body"></div>
+  </article>
+</div>
+<div id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

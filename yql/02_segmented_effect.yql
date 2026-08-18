@@ -1,0 +1,25 @@
+-- Heterogeneous effect by task complexity
+-- The local Python implementation additionally computes bootstrap CI and permutation p-values.
+
+$base = SELECT
+    cohort,
+    complexity,
+    cycle_minutes
+FROM `//home/demo/ai_effectiveness/dev_tasks`
+WHERE event_date >= "2026-07-01";
+
+$agg = SELECT
+    complexity,
+    cohort,
+    COUNT(*) AS tasks,
+    AVG(cycle_minutes) AS avg_cycle_minutes
+FROM $base
+GROUP BY complexity, cohort;
+
+SELECT
+    complexity,
+    MAX(CASE WHEN cohort = "control" THEN avg_cycle_minutes ELSE NULL END) AS control_mean,
+    MAX(CASE WHEN cohort = "ai" THEN avg_cycle_minutes ELSE NULL END) AS ai_mean
+FROM $agg
+GROUP BY complexity
+ORDER BY complexity;

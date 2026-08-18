@@ -1,0 +1,12 @@
+-- CUPED input preparation: outcome + pre-period covariate
+-- Theta / covariance math is intentionally computed in the Python statistics layer in this lab.
+
+SELECT
+    task_id,
+    cohort,
+    pre_cycle_minutes AS x_pre,
+    cycle_minutes AS y_outcome
+FROM `//home/demo/ai_effectiveness/dev_tasks`
+WHERE event_date >= "2026-07-01"
+  AND pre_cycle_minutes IS NOT NULL
+  AND cycle_minutes IS NOT NULL;

@@ -1,0 +1,28 @@
+-- Dataset contract / early projection and partition filter
+-- Public syntax references: https://ytsaurus.tech/docs/en/yql/ and https://yandex.cloud/en/docs/query/yql-tutorials/
+-- Replace the demo path and date literals with your YT/YQL environment.
+
+$from = "2026-07-01";
+$to   = "2026-08-15";
+
+$filtered = SELECT
+    task_id,
+    event_date,
+    developer_id,
+    team,
+    task_type,
+    complexity,
+    cohort,
+    pre_cycle_minutes,
+    cycle_minutes,
+    review_minutes,
+    rework_minutes,
+    defects_7d,
+    pr_size_lines
+FROM `//home/demo/ai_effectiveness/dev_tasks`
+WHERE event_date >= $from
+  AND event_date < $to;
+
+SELECT *
+FROM $filtered
+LIMIT 100;

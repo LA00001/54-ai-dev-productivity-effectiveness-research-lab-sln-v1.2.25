@@ -1,0 +1,35 @@
+{
+  "schema": "build-acceptance-v1",
+  "title": "v1.2.17 low-to-high 7B Capacity Ladder build acceptance",
+  "created_at": "2026-08-16T21:49:28.208738+00:00",
+  "project_version": "1.2.17",
+  "evidence_mode": "AUTOMATED_BUILD_VALIDATION_PRESTAGE",
+  "claim_boundary": "Validates orchestration/order/UI contract only. A fresh target-PC run is required for hardware-envelope conclusions.",
+  "requested_execution_order": [
+    "GPU 2%",
+    "GPU 5%",
+    "GPU 10%",
+    "GPU 25%",
+    "GPU 50%",
+    "GPU 75%",
+    "AUTO (no --gpu)",
+    "GPU MAX",
+    "GPU layers OFF",
+    "50% / ctx 1024",
+    "Memory tuned AUTO / ctx 1024",
+    "3B GPU MAX control"
+  ],
+  "checks": {
+    "python_regression": "PASS · 97/97",
+    "python_compileall": "PASS",
+    "javascript_syntax": "PASS",
+    "http_health": "PASS · version 1.2.17 · status=ok",
+    "backend_first_profile": "PASS · lmstudio-qwen-coder-7b-gpu02",
+    "backend_low_to_high_order": "PASS",
+    "ui_zone_order_matches_backend": "PASS",
+    "verified_7b_artifact_reused": "PASS",
+    "3b_control_after_all_7b_profiles": "PASS",
+    "v1.2.16_forensic_diagnostics_preserved": "PASS",
+    "dotnet_launcher_build": "NOT_RUN · dotnet SDK unavailable in build container"
+  }
+}

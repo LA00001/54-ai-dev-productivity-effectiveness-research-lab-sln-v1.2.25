@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "policy": "append-only; every closed level must reference at least one in-project artifact whose SHA-256 verifies",
+  "generated_at": "2026-08-14T23:26:27+03:00",
+  "artifacts": [
+    {
+      "evidence_id": "L01-RUNTIME-20260814-001",
+      "level": 1,
+      "title": "Target-PC Ollama runtime receipt",
+      "path": "level_01_runtime_control/runtime_target_pc_receipt_2026-08-14.json",
+      "kind": "JSON",
+      "timestamp": "2026-08-14T22:46:31+03:00",
+      "evidence_mode": "REAL_TARGET_PC_SCREENSHOT",
+      "sha256": "e31d6b2054d5e21d44f30e1dccf977845cb5aebe0c996fb75662321b8993e5fa",
+      "bytes": 560
+    },
+    {
+      "evidence_id": "target_pc_hf_winerror10054_v1.2.10_2026-08-16",
+      "level": 1,
+      "title": "target_pc_hf_winerror10054_v1.2.10_2026-08-16.png",
+      "path": "level_01_runtime_control/target_pc_hf_winerror10054_v1.2.10_2026-08-16.png",
+      "kind": "PNG",
+      "timestamp": "2026-08-14T22:46:31+03:00",
+      "evidence_mode": "REAL_TARGET_PC_SCREENSHOT",
+      "sha256": "a359d2bec7663322fb07ae90e812dbefc35f9e704dbaaa7ba90aaba74592e403",
+      "bytes": 26495
+    },
+    {
+      "evidence_id": "target_pc_ollama_ready_2026-08-14",
+      "level": 1,
+      "title": "target_pc_ollama_ready_2026-08-14.png",
+      "path": "level_01_runtime_control/target_pc_ollama_ready_2026-08-14.png",
+      "kind": "PNG",
+      "timestamp": "2026-08-14T22:46:31+03:00",
+      "evidence_mode": "REAL_TARGET_PC_SCREENSHOT",
+      "sha256": "82634ea9e6bdd851d6ebd6b7119f953dd5fd27fd7760c0c8f8b23a25d874a752",
+      "bytes": 53630
+    },
+    {
+      "evidence_id": "target_pc_gpu_memory_retention_2026-08-15",
+      "level": 2,
+      "title": "target_pc_gpu_memory_retention_2026-08-15.png",
+      "path": "level_02_data_observability/target_pc_gpu_memory_retention_2026-08-15.png",
+      "kind": "PNG",
+      "timestamp": "2026-08-14T22:46:31+03:00",
+      "evidence_mode": "REAL_TARGET_PC_SCREENSHOT",
+      "sha256": "1cf1b8d72cf6e87ba082bab176bc5eb1247803bec0af6beabdf7bfe25cca8148",
+      "bytes": 124549
+    },
+    {
+      "evidence_id": "target_pc_llama_server_retention_2026-08-15",
+      "level": 2,
+      "title": "target_pc_llama_server_retention_2026-08-15.png",
+      "path": "level_02_data_observability/target_pc_llama_server_retention_2026-08-15.png",
+      "kind": "PNG",
+      "timestamp": "2026-08-14T22:46:31+03:00",
+      "evidence_mode": "REAL_TARGET_PC_SCREENSHOT",
+      "sha256": "e1eaef05335af12d68cc1ab00d1c64620a266d591ff6580d58a2c808c0a03f9a",
+      "bytes": 102983
+    },
+    {
+      "evidence_id": "target_pc_matrix_button_no_visible_start_v1.2.4_2026-08-15",
+      "level": 2,
+      "title": "target_pc_matrix_button_no_visible_start_v1.2.4_2026-08-15.png",
+      "path": "level_02_data_observability/target_pc_matrix_button_no_visible_start_v1.2.4_2026-08-15.png",
+      "kind": "PNG",
+      "timestamp": "2026-08-14T22:46:31+03:00",
+      "evidence_mode": "REAL_TARGET_PC_SCREENSHOT",
+      "sha256": "34014f8235da8c07f158f69a3129c9183edd7e36b6aedb2558f7e0b6eb3371fe",
+      "bytes": 166415
+    },
+    {
+      "evidence_id": "L02-OBS-20260814-001",
+      "level": 2,
+      "title": "Data & Observability persistence acceptance",
+      "path": "level_02_data_observability/observability_acceptance_2026-08-14.json",
+      "kind": "JSON",
+      "timestamp": "2026-08-14T23:26:27+03:00",
+      "evidence_mode": "AUTOMATED_LOCAL_VALIDATION",
+      "sha256": "9cb02e2bfbe45790ce4f80324f1dc80381cb24b89b4d477783203f26110b1daf",
+      "bytes": 616
+    },
+    {
+      "evidence_id": "L03-STAT-20260814-001",
+      "level": 3,
+      "title": "Experiment & Statistics known-ground-truth acceptance",
+      "path": "level_03_statistics/statistics_ground_truth_acceptance_2026-08-14.json",
+      "kind": "JSON",
+      "timestamp": "2026-08-14T23:26:27+03:00",
+      "evidence_mode": "SYNTHETIC_GROUND_TRUTH",
+      "sha256": "88c31da37090ed8420948a89d6b7e98d52080acbaff0715bbfb566d6c73fb0d3",
+      "bytes": 1429
+    },
+    {
+      "evidence_id": "L04-EVAL-20260814-001",
+      "level": 4,
+      "title": "Evaluator regression & measurement-bias acceptance",
+      "path": "level_04_evaluator/evaluator_regression_acceptance_2026-08-14.json",
+      "kind": "JSON",
+      "timestamp": "2026-08-14T23:26:27+03:00",
+      "evidence_mode": "REAL_CODE_EXECUTION_AUTOMATED",
+      "sha256": "a7929c70b830a30883aa6fee0a8bdf31dd3f6392498178f00e545fd1655fd1f3",
+      "bytes": 943
+    },
+    {
+      "evidence_id": "qwen2.5-1.5b_real_benchmark_2026-08-14",
+      "level": 5,
+      "title": "qwen2.5-1.5b_real_benchmark_2026-08-14.png",
+      "path": "level_05_real_ai_benchmark/qwen2.5-1.5b_real_benchmark_2026-08-14.png",
+      "kind": "PNG",
+      "timestamp": "2026-08-14T22:55:42+03:00",
+      "evidence_mode": "REAL_TARGET_PC_SCREENSHOT",
+      "sha256": "1fac5c2ad344cee6913e97cce2f28a393ddc50203b23f7760f42cee9e9c0d6e4",
+      "bytes": 551467
+    },
+    {
+      "evidence_id": "L05-AI-20260814-001",
+      "level": 5,
+      "title": "Real Qwen2.5 1.5B coding benchmark target-PC receipt",
+      "path": "level_05_real_ai_benchmark/real_qwen_benchmark_receipt_2026-08-14.json",
+      "kind": "JSON",
+      "timestamp": "2026-08-14T22:55:42+03:00",
+      "evidence_mode": "REAL_TARGET_PC_SCREENSHOT",
+      "sha256": "188035cbc965597ea7a4dd9c7565a40b7b0126dd1dab63432bb1b90fe1e35ef3",
+      "bytes": 954
+    },
+    {
+      "evidence_id": "target_pc_3b_verified_import_stall_v1.2.12_2026-08-16",
+      "level": 6,
+      "title": "target_pc_3b_verified_import_stall_v1.2.12_2026-08-16.png",
+      "path": "level_06_model_selection/target_pc_3b_verified_import_stall_v1.2.12_2026-08-16.png",
+      "kind": "PNG",
+      "timestamp": "2026-08-14T22:46:31+03:00",
+      "evidence_mode": "REAL_TARGET_PC_SCREENSHOT",
+      "sha256": "4f179fdbe0455250f3901b00e96101e96aa5341aae3915154c6482007b440c1e",
+      "bytes": 28325
+    }
+  ]
+}

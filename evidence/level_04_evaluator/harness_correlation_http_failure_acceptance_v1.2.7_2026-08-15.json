@@ -1,0 +1,17 @@
+{
+  "schema": "evaluator-harness-regression-v1",
+  "version": "1.2.7",
+  "timestamp": "2026-08-15T17:42:41+03:00",
+  "status": "PASS",
+  "target_pc_execution": false,
+  "finding_addressed": "v1.2.6 Local Transformers HARD cell produced HTTP 500/HARNESS_ERROR=1 before task traces; infrastructure failure must not be relabeled model degradation.",
+  "validated": [
+    "Local Transformers HTTP/provider failure returns one GenerationResult per requested prompt.",
+    "error_kind is HARNESS_ERROR.",
+    "correlation_id is preserved into generation results and benchmark rows.",
+    "HTTP status and bounded body preview are retained for forensics.",
+    "Benchmark phase timing separates generation and evaluation."
+  ],
+  "automated_tests": "63 passed",
+  "claim_boundary": "This validates attribution mechanics. It does not assert that Hot Server will never fail on the target PC; fresh Level 5 revalidation still requires HARNESS_ERROR=0."
+}

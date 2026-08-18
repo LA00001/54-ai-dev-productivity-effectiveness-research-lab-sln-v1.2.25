@@ -1,0 +1,23 @@
+{
+  "schema": "target-pc-regression-receipt-v1",
+  "captured_at": "2026-08-16T00:25:56+03:00",
+  "source": "User-supplied v1.2.7 automatic session logs",
+  "project_version": "1.2.7",
+  "matrix_run_id": "matrix-f94fb8d88908",
+  "cell": "m1-core",
+  "provider": "transformers",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "observed": {
+    "status": "infra_fail",
+    "harness_errors": 4,
+    "trace_count": 4,
+    "provider_error": "RuntimeError: worker_died rc=None",
+    "controller_worker_pid": 15928,
+    "worker_runtime_reported_pid": 20468,
+    "contract_cell_trace_count": 0,
+    "hard_cell_trace_count": 0
+  },
+  "finding": "Worker/controller process identity and protocol stream became inconsistent across worker generations. This is infrastructure evidence and must not be attributed to model quality.",
+  "required_fix": "Generation-scoped IPC queue + handshake PID/request-id checks + bounded clean worker recovery + result-cardinality validation.",
+  "claim_boundary": "This receipt records the defect observed on the target PC; it does not prove the v1.0.1 repair until a fresh target-PC rerun."
+}

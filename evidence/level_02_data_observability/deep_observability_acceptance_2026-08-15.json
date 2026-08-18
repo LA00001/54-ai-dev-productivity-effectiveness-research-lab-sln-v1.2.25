@@ -1,0 +1,24 @@
+{
+  "evidence_id": "L02-OBS-20260815-002",
+  "level": 2,
+  "title": "Deep observability & self-contained handoff acceptance",
+  "timestamp": "2026-08-15T02:45:00+03:00",
+  "evidence_mode": "AUTOMATED_LOCAL_VALIDATION",
+  "version": "1.2.2",
+  "status": "PASS",
+  "checks": {
+    "unit_test_methods": "40/40 PASS",
+    "python_compileall": "PASS",
+    "node_check": "PASS",
+    "http_health": "HTTP 200 · version 1.2.2",
+    "logging_status": "HTTP 200 · structured streams initialized",
+    "ui_event": "HTTP 202 · persisted",
+    "handoff_build": "HTTP 201 · ZIP generated",
+    "handoff_download": "HTTP 200 · ZIP readable",
+    "handoff_manifest": "PASS · HANDOFF_MANIFEST.json with SHA-256 per file",
+    "benchmark_artifact_contract": "PASS · config/inference/raw/generated-code/task-traces/statistics/runtime",
+    "error_contract": "PASS · full traceback stream"
+  },
+  "claim": "The v1.2.2 application code automatically persists a structured audit trail and can package the current session into one integrity-manifested handoff archive.",
+  "boundary": "This automated build-environment acceptance does not replace target-PC evidence for provider/runtime behavior."
+}

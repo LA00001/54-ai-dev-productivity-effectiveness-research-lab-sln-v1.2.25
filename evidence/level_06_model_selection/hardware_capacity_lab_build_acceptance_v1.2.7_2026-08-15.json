@@ -1,0 +1,25 @@
+{
+  "schema": "capacity-lab-build-acceptance-v1",
+  "version": "1.2.7",
+  "timestamp": "2026-08-15T17:42:41+03:00",
+  "status": "PASS",
+  "closes_level_6": false,
+  "target_pc_execution": false,
+  "ladder": [
+    "SmolLM2 135M / Local Transformers",
+    "Qwen2.5-Coder 1.5B / Ollama",
+    "Qwen2.5 1.5B / LM Studio",
+    "Qwen2.5-Coder 3B Q4_K_M / LM Studio",
+    "Qwen2.5-Coder 7B Q4_K_M / LM Studio"
+  ],
+  "validated": [
+    "3B and 7B targets are auto-download enabled.",
+    "LM Studio heavy targets request gpu=max and memory estimate before workload.",
+    "A smaller LM Studio HARDWARE_LIMIT skips larger targets.",
+    "Capacity status is separated from MODEL_DEGRADED quality status.",
+    "Operational sweet-spot policy exposes best quality, best speed and weighted recommendation.",
+    "Every target has cleanup/resource evidence hooks."
+  ],
+  "automated_tests": "63 passed",
+  "claim_boundary": "This is capability/build evidence only. Level 6 remains blocked by Level 5 and later requires real comparable model runs/leaderboard/selection evidence."
+}

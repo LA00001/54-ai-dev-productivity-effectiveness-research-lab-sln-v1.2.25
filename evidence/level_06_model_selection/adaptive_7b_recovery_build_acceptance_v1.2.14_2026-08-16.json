@@ -1,0 +1,32 @@
+{
+  "schema": "build-acceptance-v1",
+  "title": "v1.2.14 7B-first Adaptive Recovery Matrix build acceptance",
+  "created_at": "2026-08-16T16:20:42.316864+00:00",
+  "project_version": "1.2.14",
+  "evidence_mode": "AUTOMATED_BUILD_VALIDATION_PRESTAGE",
+  "claim_boundary": "Build/runtime contract validation only. Fresh target-PC execution is required before claiming any 7B profile stable or unsupported.",
+  "capacity_order": [
+    "7B AUTO ctx2048",
+    "7B GPU MAX ctx2048",
+    "7B GPU 75% ctx2048",
+    "7B GPU 50% ctx2048",
+    "7B GPU 25% ctx2048",
+    "7B GPU 50% ctx1024",
+    "7B MEMORY TUNED AUTO ctx1024 KV->RAM",
+    "3B CONTROL GPU MAX",
+    "SmolLM2 135M reference",
+    "Ollama 1.5B reference",
+    "LM Studio 1.5B reference"
+  ],
+  "checks": {
+    "python_regression": "PASS · 88/88",
+    "javascript_syntax": "PASS",
+    "http_health": "PASS · version 1.2.14",
+    "ui_7b_first_grouping": "PASS",
+    "seven_distinct_7b_profiles_before_3b": "PASS",
+    "7b_model_key_reused_across_profiles": "PASS",
+    "target_specific_gpu_context_plumbing": "PASS",
+    "advanced_memory_tuned_load_and_actual_config_capture": "PASS",
+    "legacy_pause_resume_verified_cache_cleanup_contracts": "PASS"
+  }
+}

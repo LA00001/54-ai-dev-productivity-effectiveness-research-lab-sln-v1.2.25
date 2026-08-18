@@ -1,0 +1,28 @@
+{
+  "schema": "target-pc-resource-cleanup-evidence-v1",
+  "evidence_id": "L02-TARGET-PC-CLEANUP-PASS-20260816-020",
+  "observed_on": "REAL_TARGET_PC_LOGS",
+  "project_version": "1.2.8",
+  "matrix_run_id": "matrix-da0f6cd82270",
+  "final_cleanup_status": "PASS",
+  "providers": {
+    "transformers": {
+      "cleanup_verified": true,
+      "status": "PASS"
+    },
+    "ollama": {
+      "cleanup_verified": true,
+      "status": "PASS"
+    },
+    "lmstudio": {
+      "cleanup_verified": true,
+      "status": "PASS",
+      "server_kept_hot": true,
+      "server_before_ready": true,
+      "server_after_ready": true,
+      "loaded_models_after": 0,
+      "available_ram_delta_mb": 1640.4
+    }
+  },
+  "claim_boundary": "Sanitized summary from target-PC matrix logs. No process command lines, user paths, tokens or raw environment values are embedded."
+}

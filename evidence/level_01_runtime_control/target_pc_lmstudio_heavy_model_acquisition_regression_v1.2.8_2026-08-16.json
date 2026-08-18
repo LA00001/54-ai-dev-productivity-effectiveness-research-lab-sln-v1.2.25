@@ -1,0 +1,33 @@
+{
+  "schema": "target-pc-runtime-finding-v1",
+  "evidence_id": "L01-LMSTUDIO-ACQUISITION-REGRESSION-20260816-021",
+  "observed_on": "REAL_TARGET_PC_LOGS",
+  "project_version": "1.2.8",
+  "capacity_run_id": "capacity-d2db5b1aadfa",
+  "started_at": "2026-08-16T00:01:59.343447+00:00",
+  "finished_at": "2026-08-16T02:38:59.124371+00:00",
+  "findings": [
+    {
+      "target": "Qwen2.5-Coder 3B Instruct Q4_K_M",
+      "stage": "DOWNLOAD",
+      "native_observation": "stalled at 22/1840 MB until the old two-hour timeout",
+      "fallback_observation": "bare repository lms get was interpreted as an unresolved catalog artifact",
+      "reached_memory_estimate": false,
+      "reached_model_load": false,
+      "reached_inference": false
+    },
+    {
+      "target": "Qwen2.5-Coder 7B Instruct Q4_K_M",
+      "stage": "DOWNLOAD",
+      "native_observation": "progressed to 50/4466 MB, then native LM Studio download reported failed",
+      "fallback_observation": "bare repository lms get was interpreted as an unresolved catalog artifact",
+      "reached_memory_estimate": false,
+      "reached_model_load": false,
+      "reached_inference": false
+    }
+  ],
+  "correct_classification": "MODEL_ACQUISITION_FAILURE / DOWNLOAD_FAIL",
+  "invalid_conclusion": "HARDWARE_LIMIT cannot be inferred because neither 3B nor 7B reached memory estimate/load/inference.",
+  "privacy": "Local user paths and command-line environment details omitted from this embedded receipt.",
+  "superseding_action": "v1.2.9 implements bounded native download, explicit Hugging Face URL fallback, resumable direct GGUF download and unattended LM Studio import."
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "resource-finding-receipt-v1",
+  "version_observed": "1.2.3",
+  "observed_at_local": "2026-08-15T04:25:00+03:00",
+  "source_bundle": "v1.2.3 - терпение кончилось я не терпила.zip",
+  "evidence_class": "REAL_TARGET_PC_LOG_FORENSICS_AND_SCREENSHOTS",
+  "status": "FINDING_CONFIRMED",
+  "findings": [
+    {
+      "id": "matrix-started-during-runtime-repair",
+      "evidence": "The first matrix produced Transformers runtime-not-found cell failures while a DirectML/Transformers repair job was still in progress.",
+      "required_fix": "Matrix preflight must block while runtime install/repair jobs are active."
+    },
+    {
+      "id": "local-transformers-readiness-lifecycle",
+      "evidence": "A later matrix row completed Local Transformers CORE, then subsequent Local Transformers cells reported runtime not found. Runtime readiness must be distinct from model-worker lifetime and must not rely on repeated slow imports between cells.",
+      "required_fix": "Reuse a verified shared runtime, separate runtime READY from worker/model loaded state, and cache successful runtime probes for a bounded period."
+    },
+    {
+      "id": "resource-retention-after-ai-workloads",
+      "evidence": "Target-PC screenshots showed Intel Iris Xe shared GPU memory around 2.3/3.9 GB while utilization was low, and llama-server.exe remained alive. v1.2.3 did not provide a verified post-row/final resource cleanup receipt.",
+      "required_fix": "Provider-specific release + verification + before/after resource snapshots + final cleanup in finally."
+    },
+    {
+      "id": "windows-atomic-persistence-race",
+      "evidence": "errors.jsonl contains PermissionError [WinError 5] replacing matrix.json.tmp with matrix.json for matrix-2017f7a9bdd3.",
+      "required_fix": "Unique temporary filenames, serialized atomic replace and bounded PermissionError retry."
+    },
+    {
+      "id": "insufficient-resource-forensics",
+      "evidence": "v1.2.3 logs could explain benchmark/matrix state but did not continuously attribute CPU/RAM/GPU/disk/network/sensor state to AI-related processes.",
+      "required_fix": "Always-on Resource Supervisor with scoped samples and resource-owner attribution."
+    }
+  ],
+  "claim_boundary": "The screenshots and v1.2.3 logs prove the observed target-PC symptoms. They do not prove that v1.2.4 cleanup or sensor probes work on that PC; a fresh target-PC v1.2.4 run is required."
+}

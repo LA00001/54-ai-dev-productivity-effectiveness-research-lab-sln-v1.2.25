@@ -1,0 +1,18 @@
+{
+  "schema": "target-pc-regression-receipt-v1",
+  "captured_at": "2026-08-16T00:25:56+03:00",
+  "source": "User-supplied v1.2.7 automatic matrix events + UI screenshot",
+  "project_version": "1.2.7",
+  "matrix_run_id": "matrix-f94fb8d88908",
+  "observed": {
+    "during_provider_isolation": [
+      "lms unload --all",
+      "lms server stop"
+    ],
+    "server_stop_result": "Stopped the server on port 1234.",
+    "later_ui_state": "LM Studio NOT READY"
+  },
+  "finding": "The project itself stopped LM Studio while switching providers. Server readiness and model residency were incorrectly coupled.",
+  "required_fix": "Keep port 1234 HOT/READY, unload models independently, verify loaded models via lms ps --json, and self-heal the server if it drops.",
+  "privacy": "Local username/absolute CLI path intentionally omitted from this embedded evidence receipt."
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "build-acceptance-v1",
+  "captured_at": "2026-08-16T00:25:56+03:00",
+  "project_version": "1.2.8",
+  "companion_hot_server_version": "1.0.1",
+  "implemented": [
+    "LM Studio cleanup unloads models without server stop",
+    "LM Studio HOT watchdog/self-heal",
+    "LM Studio cleanup uses lms ps --json for loaded-model verification",
+    "Hot Server worker queue isolated per process generation",
+    "worker handshake PID and request ids verified",
+    "bounded one-restart recovery",
+    "structured correlated HTTP errors",
+    "Main project rejects Hot Server versions older than v1.0.1"
+  ],
+  "automated_validation": {
+    "main_pytest": "69 passed",
+    "hot_server_pytest": "6 passed",
+    "python_compileall": "PASS",
+    "javascript_syntax": "PASS",
+    "main_http_health": "200 / version 1.2.8",
+    "hot_server_http_health": "200 / version 1.0.1"
+  },
+  "claim_boundary": "Build acceptance only. Fresh Windows + DirectML + LM Studio target-PC execution is required before the repaired release gate is considered proven."
+}

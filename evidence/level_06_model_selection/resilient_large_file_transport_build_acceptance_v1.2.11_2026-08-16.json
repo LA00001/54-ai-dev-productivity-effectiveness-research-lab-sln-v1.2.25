@@ -1,0 +1,19 @@
+{
+  "evidence_id": "L06-RESILIENT-TRANSPORT-V1211-20260816-026",
+  "level": 6,
+  "title": "v1.2.11 resilient multi-gigabyte transport build acceptance",
+  "generated_at": "2026-08-16T13:50:00+03:00",
+  "evidence_mode": "AUTOMATED_BUILD_VALIDATION_PRESTAGE",
+  "project_version": "1.2.11",
+  "change_set": [
+    "3B and 7B remain first in the Capacity Lab queue",
+    "Windows curl.exe output-file resume with HTTP/1.1 and retry-all-errors",
+    "8 MiB HTTP Range chunk fallback with per-chunk retries",
+    "partial bytes persist across restarts",
+    "SHA-256 remains authoritative",
+    "hash-invalid complete files are discarded before chunk rebuild",
+    "verified GGUF is imported with unattended lms import"
+  ],
+  "validation": {},
+  "claim_boundary": "Build validation proves downloader control flow and integrity gates only. Actual multi-gigabyte transfer, LM Studio import, memory estimate and GPU execution require a fresh target-PC Capacity Lab run."
+}

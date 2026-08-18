@@ -1,0 +1,17 @@
+Local Transformers Hot Server v1.0.2
+Build verification: PASS
+
+Automated checks:
+- pytest: 6/6 PASS
+- unittest: 6/6 PASS
+- Python compileall: PASS
+- Redirector integration test: PASS (launcher_pid != runtime_pid accepted; ping + generate_many protocol succeeds)
+- Generation-scoped stdout queue regression: PASS
+- Result-cardinality failure/recovery regression: PASS
+- Server READY independent from model worker: PASS
+- HTTP smoke: /api/health = 200, version 1.0.2, controller service READY
+
+Target-PC fix represented by this build:
+- Windows DirectML runtime may expose a launcher PID and a distinct runtime Python PID.
+- PID inequality is recorded as pid_relation=redirected, not treated as stale IPC.
+- Private worker-generation queue, request IDs and correlation IDs remain the protocol identity guard.

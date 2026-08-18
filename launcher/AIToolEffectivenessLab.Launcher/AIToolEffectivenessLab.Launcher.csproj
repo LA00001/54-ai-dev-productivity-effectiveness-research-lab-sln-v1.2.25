@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <StartupObject>AIToolEffectivenessLab.Launcher.Program</StartupObject>
+    <AssemblyName>AIToolEffectivenessLab.Launcher</AssemblyName>
+    <RootNamespace>AIToolEffectivenessLab.Launcher</RootNamespace>
+    <Version>1.2.25</Version><AssemblyVersion>1.2.25.0</AssemblyVersion><FileVersion>1.2.25.0</FileVersion>
+  </PropertyGroup>
+</Project>

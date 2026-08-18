@@ -1,0 +1,18 @@
+AI Dev Productivity Effectiveness Research Lab v1.2.25
+Build acceptance summary
+
+Python unittest discover: 122 / 122 PASS
+Python compileall: PASS
+JavaScript syntax (node --check ui/app.js): PASS
+HTTP smoke /api/health: PASS · version 1.2.25
+HTTP smoke /api/capacity/latest: PASS
+14B three-quant pinned artifacts regression: PASS
+14B plan order Q2_K → Q3_K_M → Q4_K_M → 3B: PASS
+14B heavy acquire/reuse + STRICT direct routing regression: PASS
+Measured Vulkan OOM terminal/completeness regression: PASS
+Legacy proven 7B + 3B regression suite: PASS
+
+Important environment boundary:
+- Windows LM Studio bundled Vulkan llama-server cannot be executed in this Linux build environment.
+- The target PC must perform the real Q2/Q3/Q4 downloads and Vulkan acceptance run.
+- Build tests validate routing/configuration/evidence logic, not the final 14B hardware result.

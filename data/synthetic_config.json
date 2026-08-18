@@ -1,0 +1,9 @@
+{
+  "seed": 20260814,
+  "default_rows": 6000,
+  "teams": ["Maps", "Dispatch", "Payments", "Growth", "Platform"],
+  "task_types": ["feature", "bugfix", "refactor", "tests", "analytics"],
+  "complexity": ["low", "medium", "high"],
+  "design": "approximately 50/50 randomized cohort assignment with pre-period covariate",
+  "truth_note": "AI speed effect is intentionally heterogeneous by complexity; high-complexity quality has a mild risk penalty so guardrails matter."
+}

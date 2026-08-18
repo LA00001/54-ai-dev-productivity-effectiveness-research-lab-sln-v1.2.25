@@ -1,0 +1,26 @@
+{
+  "evidence_id": "L02-MATRIX-START-FINDING-20260815-007",
+  "level": 2,
+  "title": "Target-PC v1.2.4 matrix start preflight failure finding",
+  "observed_at": "2026-08-15T14:40:49+03:00",
+  "evidence_mode": "REAL_TARGET_PC_LOG_FORENSICS",
+  "source_archive_name": "v1.2.4 кнопка матрицы не работает.zip",
+  "source_archive_sha256": "20000c056cfee4ffae8b92c8b636d5527ac52c7e79aa52b683c1bd9b0db47cd2",
+  "observations": [
+    "The 3x3 button generated two POST /api/matrix/3x3 requests; it was not a dead click.",
+    "Both requests returned HTTP 400 after long synchronous preflight (37.1s and 34.9s), making the UI appear unresponsive.",
+    "Resource preflight incorrectly treated an unrelated 4GB D: volume with 1.0GB free (25.5%) as workload-critical even though project/runtime/log/cache paths were on C:.",
+    "The selected Ollama model qwen2.5-coder:1.5b was not present locally, which was a real provider blocker.",
+    "The short-lived toast did not make these blockers sufficiently visible to the user."
+  ],
+  "http_receipts": "target_pc_matrix_start_preflight_http_v1.2.4_2026-08-15.jsonl",
+  "screenshot": "target_pc_matrix_button_no_visible_start_v1.2.4_2026-08-15.png",
+  "required_fix": [
+    "Only workload-relevant storage volumes may block resource preflight; unrelated recovery/OEM volumes stay forensic-only.",
+    "Matrix start must return immediately into PREPARING state; preflight must run in background.",
+    "A missing explicitly selected Ollama model is auto-prepared through Runtime Control and logged.",
+    "Remaining blockers must persist visibly in Matrix UI instead of disappearing in a toast.",
+    "Matrix preflight should share one expensive resource snapshot instead of repeating it per provider."
+  ],
+  "claim_boundary": "This proves the v1.2.4 target-PC start failure and its root causes. It does not prove the v1.2.5 fix until automated build validation and a fresh target-PC run."
+}

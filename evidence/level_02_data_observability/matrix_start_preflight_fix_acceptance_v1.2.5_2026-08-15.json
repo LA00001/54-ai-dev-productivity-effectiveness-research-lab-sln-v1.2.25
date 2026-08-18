@@ -1,0 +1,28 @@
+{
+  "evidence_id": "L02-MATRIX-START-FIX-20260815-008",
+  "level": 2,
+  "title": "Matrix asynchronous preflight & relevant-volume guardrail acceptance v1.2.5",
+  "generated_at": "2026-08-15T14:52:16+03:00",
+  "evidence_mode": "AUTOMATED_BUILD_VALIDATION",
+  "checks": {
+    "unit_suite_55_of_55_pass": true,
+    "python_compileall_pass": true,
+    "ui_node_syntax_pass": true,
+    "unmanaged_recovery_volume_is_forensic_only": true,
+    "matrix_start_returns_preparing_without_synchronous_preflight": true,
+    "preflight_blockers_persist_as_blocked_state": true,
+    "missing_selected_ollama_model_auto_prepares_via_runtime_control": true,
+    "matrix_preflight_uses_single_host_snapshot_and_single_provider_discovery": true
+  },
+  "root_cause_fixed": {
+    "v1.2.4_false_blocker": "Disk D: free 1.0 GB (25.5%) was unrelated to project/runtime/cache paths on C:.",
+    "v1.2.4_real_blocker": "qwen2.5-coder:1.5b was not locally present in Ollama.",
+    "v1.2.5_behavior": "Unrelated volumes remain logged but do not block; matrix enters PREPARING immediately and auto-pulls the explicitly selected missing Ollama model before re-running preflight."
+  },
+  "summary": {
+    "passed": 8,
+    "total": 8,
+    "status": "PASS"
+  },
+  "claim_boundary": "Build-time validation proves the corrected policy/lifecycle logic. A fresh target-PC 3x3 run is still required for REAL matrix evidence and Level 5 revalidation."
+}

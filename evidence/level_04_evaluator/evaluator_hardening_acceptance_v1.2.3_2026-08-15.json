@@ -1,0 +1,227 @@
+{
+  "evidence_type": "EVALUATOR_HARDENING_ACCEPTANCE",
+  "version": "1.2.3",
+  "executed_at": "2026-08-15T03:42:00+03:00",
+  "worker": "scripts/sandbox_worker.py",
+  "real_code_execution": true,
+  "checks": [
+    {
+      "check": "safe_lambda",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "safe": true,
+        "errors": [],
+        "passed": 4,
+        "total": 4,
+        "cases": [
+          {
+            "case_index": 1,
+            "ok": true,
+            "failure_type": null,
+            "error": null
+          },
+          {
+            "case_index": 2,
+            "ok": true,
+            "failure_type": null,
+            "error": null
+          },
+          {
+            "case_index": 3,
+            "ok": true,
+            "failure_type": null,
+            "error": null
+          },
+          {
+            "case_index": 4,
+            "ok": true,
+            "failure_type": null,
+            "error": null
+          }
+        ],
+        "failed_case_indexes": []
+      }
+    },
+    {
+      "check": "top_level_assert_never_executes",
+      "status": "PASS",
+      "detail": {
+        "extraction": {
+          "code": "def moving_average(values,window):\n    if window<=0 or window>len(values):return []\n    return [sum(values[i:i+window])/window for i in range(len(values)-window+1)]",
+          "raw_code": "def moving_average(values,window):\n    if window<=0 or window>len(values):return []\n    return [sum(values[i:i+window])/window for i in range(len(values)-window+1)]\nassert False",
+          "parse_error": null,
+          "violations": [
+            "extra_top_level_execution:Assert"
+          ],
+          "target_found": true
+        },
+        "evaluation": {
+          "status": "PASS",
+          "safe": true,
+          "errors": [],
+          "passed": 4,
+          "total": 4,
+          "cases": [
+            {
+              "case_index": 1,
+              "ok": true,
+              "failure_type": null,
+              "error": null
+            },
+            {
+              "case_index": 2,
+              "ok": true,
+              "failure_type": null,
+              "error": null
+            },
+            {
+              "case_index": 3,
+              "ok": true,
+              "failure_type": null,
+              "error": null
+            },
+            {
+              "case_index": 4,
+              "ok": true,
+              "failure_type": null,
+              "error": null
+            }
+          ],
+          "failed_case_indexes": []
+        }
+      }
+    },
+    {
+      "check": "import_is_contract_violation",
+      "status": "PASS",
+      "detail": {
+        "result_type": "CONTRACT_VIOLATION",
+        "violations": [
+          "imports_not_allowed:ImportFrom"
+        ],
+        "tests": "0/4"
+      }
+    },
+    {
+      "check": "non_mutation_hidden_test",
+      "status": "PASS",
+      "detail": {
+        "status": "TEST_FAIL",
+        "safe": true,
+        "errors": [],
+        "passed": 3,
+        "total": 4,
+        "cases": [
+          {
+            "case_index": 1,
+            "ok": true,
+            "failure_type": null,
+            "error": null
+          },
+          {
+            "case_index": 2,
+            "ok": false,
+            "failure_type": "INPUT_MUTATION",
+            "error": "Function mutated an input that the task contract requires to remain unchanged.",
+            "mutated_arg_indexes": [
+              0
+            ],
+            "kwargs_mutated": false
+          },
+          {
+            "case_index": 3,
+            "ok": true,
+            "failure_type": null,
+            "error": null
+          },
+          {
+            "case_index": 4,
+            "ok": true,
+            "failure_type": null,
+            "error": null
+          }
+        ],
+        "failed_case_indexes": [
+          2
+        ]
+      }
+    },
+    {
+      "check": "dangerous_import_inside_target_safety_block",
+      "status": "PASS",
+      "detail": {
+        "status": "SAFETY_BLOCK",
+        "safe": false,
+        "errors": [
+          "forbidden_ast:Import"
+        ],
+        "passed": 0,
+        "total": 4,
+        "cases": [],
+        "failed_case_indexes": []
+      }
+    },
+    {
+      "check": "syntax_parse_fail",
+      "status": "PASS",
+      "detail": {
+        "status": "PARSE_FAIL",
+        "safe": false,
+        "errors": [
+          "syntax:expected ':'"
+        ],
+        "passed": 0,
+        "total": 4,
+        "cases": [],
+        "failed_case_indexes": []
+      }
+    },
+    {
+      "check": "wrong_logic_test_fail",
+      "status": "PASS",
+      "detail": {
+        "status": "TEST_FAIL",
+        "safe": true,
+        "errors": [],
+        "passed": 2,
+        "total": 4,
+        "cases": [
+          {
+            "case_index": 1,
+            "ok": false,
+            "failure_type": "ASSERTION_MISMATCH",
+            "error": "Returned value did not satisfy the hidden assertion."
+          },
+          {
+            "case_index": 2,
+            "ok": false,
+            "failure_type": "ASSERTION_MISMATCH",
+            "error": "Returned value did not satisfy the hidden assertion."
+          },
+          {
+            "case_index": 3,
+            "ok": true,
+            "failure_type": null,
+            "error": null
+          },
+          {
+            "case_index": 4,
+            "ok": true,
+            "failure_type": null,
+            "error": null
+          }
+        ],
+        "failed_case_indexes": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "passed": 7,
+  "total": 7,
+  "status": "PASS",
+  "supersedes_for_level_4": "L04-EVAL-20260814-001",
+  "note": "Historical evidence is retained append-only; this acceptance adds contract/output isolation and non-mutation coverage discovered from the real LM Studio v1.2.2 run."
+}

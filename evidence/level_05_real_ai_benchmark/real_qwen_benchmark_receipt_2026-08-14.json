@@ -1,0 +1,35 @@
+{
+  "evidence_id": "L05-AI-20260814-001",
+  "level": 5,
+  "title": "Real Qwen2.5 1.5B coding benchmark target-PC receipt",
+  "observed_at": "2026-08-14T22:55:42+03:00",
+  "evidence_mode": "REAL_TARGET_PC_SCREENSHOT",
+  "provider": "Ollama",
+  "model": "qwen2.5:1.5b",
+  "tasks": 12,
+  "profiles": {
+    "plain": {
+      "pass_at_1_pct": 25.0,
+      "unit_tests_passed_pct": 39.58,
+      "mean_generation_latency_ms": 9417
+    },
+    "engineering": {
+      "pass_at_1_pct": 25.0,
+      "unit_tests_passed_pct": 50.0,
+      "mean_generation_latency_ms": 11150
+    }
+  },
+  "paired_ab": {
+    "test_pass_effect_pp": 10.42,
+    "permutation_p_value": 0.5869,
+    "bootstrap_ci_pp": [
+      -21.5,
+      41.0
+    ],
+    "wins": 5,
+    "ties": 4,
+    "losses": 3
+  },
+  "screenshot": "qwen2.5-1.5b_real_benchmark_2026-08-14.png",
+  "claim_boundary": "Real model/code/test/latency evidence for this coding suite. It does not prove human productivity uplift."
+}

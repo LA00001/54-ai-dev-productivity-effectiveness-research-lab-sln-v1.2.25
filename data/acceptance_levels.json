@@ -1,0 +1,223 @@
+{
+  "title": "Acceptance Center · уровни 1–8",
+  "subtitle": "Пункт закрывается только при VALIDATED + встроенном evidence + SHA-256. Новое finding автоматически требует revalidation зависимых уровней.",
+  "policy": {
+    "closure_rule": "closed = declared_status == VALIDATED AND evidence_count > 0 AND every referenced evidence file exists AND sha256 matches",
+    "sequence_rule": "Следующий уровень считается официально разблокированным только после закрытия всех предыдущих уровней.",
+    "evidence_retention": "append-only: доказательства из предыдущих билдов переносятся в следующий ZIP без удаления; новые evidence только добавляются или получают superseding receipt.",
+    "claim_rule": "REAL, SYNTHETIC_GROUND_TRUTH и WHAT_IF не смешиваются. Тип доказательства отображается рядом со статусом.",
+    "revalidation_rule": "Если новый реальный прогон обнаруживает measurement/evaluator finding, затрагивающий ранее закрытый уровень, статус переходит в REVALIDATION_REQUIRED; зависимые верхние уровни блокируются до нового acceptance evidence."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "name": "AI Runtime Control Plane",
+      "short": "Ollama / LM Studio / Local Transformers / DirectML",
+      "declared_status": "VALIDATED",
+      "evidence_class": "REAL",
+      "closed_at": "2026-08-14T22:55:42+03:00",
+      "purpose": "Создать управляемый фундамент, на котором реальная модель действительно доступна приложению, а её состояние видно и воспроизводимо.",
+      "what_we_prove": "Хотя бы один основной provider реально READY, модель обнаружена и способна пройти реальный inference. Альтернативные provider-адаптеры могут развиваться независимо и не блокируют базовый gate.",
+      "acceptance_criteria": [
+        "Основной provider сообщает READY через health/model discovery.",
+        "Конкретная модель идентифицирована по provider/model name.",
+        "Есть доказательство реального inference на этом provider, а не stub/mock.",
+        "Runtime provenance не приписывает Ollama/LM Studio ложный Transformers backend.",
+        "Evidence receipt и/или target-PC screenshot физически лежат в evidence/ проекта."
+      ],
+      "proofs_required": [
+        "runtime receipt",
+        "target-PC runtime screenshot или machine-readable export",
+        "real inference linkage"
+      ],
+      "does_not_prove": "Не доказывает качество модели, преимущество одной модели над другой или ускорение разработчиков.",
+      "next_step": "Уровень 2: гарантировать сохранение trace/telemetry и возможность восстановить происхождение каждого результата."
+    },
+    {
+      "level": 2,
+      "name": "Data & Observability",
+      "short": "telemetry / history / traces / DQ / monitoring / YQL",
+      "declared_status": "VALIDATED",
+      "evidence_class": "AUTOMATED",
+      "closed_at": "2026-08-14T23:26:27+03:00",
+      "purpose": "Сделать каждый вывод трассируемым: от итоговой метрики назад к run, task, model, provider и исходным данным.",
+      "what_we_prove": "Persistence/traceability works and v1.2.8 adds automatic resource-forensics streams/scopes so CPU/RAM/GPU/disk/network/process/sensor state can be reconstructed alongside AI runs. v1.2.8 additionally redacts credential-like process command-line values before persistence and writes Hardware Capacity Lab receipts automatically. Target-PC cleanup/sensor behavior remains a supplemental revalidation item, not silently assumed.",
+      "acceptance_criteria": [
+        "Dataset export реально создаётся и не пустой.",
+        "Experiment history переживает запись/чтение через Repository.",
+        "Application event log сохраняет trace event.",
+        "Каждая запись имеет стабильный task/run identity.",
+        "Evidence report содержит машинно-проверяемый PASS по persistence contract.",
+        "Resource samples/events/scopes are written automatically without a manual export action.",
+        "Missing hardware sensor data is represented as UNAVAILABLE instead of fabricated values.",
+        "Persisted process command lines redact common credential-like values while preserving resource-owner attribution.",
+        "Capacity Lab state/events/target receipts are persisted automatically without a manual export action."
+      ],
+      "proofs_required": [
+        "observability acceptance JSON",
+        "persistence checks",
+        "traceability contract",
+        "Resource Supervisor build acceptance (v1.2.4+) + matrix preflight fix acceptance v1.2.5",
+        "target-PC resource lifecycle finding receipt",
+        "v1.2.8 reliability/capacity build acceptance"
+      ],
+      "does_not_prove": "Не доказывает production retention, SLO или полноту реальной корпоративной telemetry.",
+      "next_step": "Уровень 3: доказать, что статистический движок корректно восстанавливает известный эффект.",
+      "required_evidence": []
+    },
+    {
+      "level": 3,
+      "name": "Experiment & Statistics Engine",
+      "short": "bootstrap / permutation / CUPED / SRM / MDE / paired A/B",
+      "declared_status": "VALIDATED",
+      "evidence_class": "SYNTHETIC_GROUND_TRUTH",
+      "closed_at": "2026-08-14T23:26:27+03:00",
+      "purpose": "Отделить случайную красивую цифру от воспроизводимого статистического эффекта.",
+      "what_we_prove": "На данных с заранее известным ground truth bootstrap и permutation находят сильный эффект; CUPED снижает дисперсию; SRM различает сбалансированное и сломанное распределение; MDE уменьшается при росте sample size.",
+      "acceptance_criteria": [
+        "Bootstrap CI известного сильного эффекта не пересекает 0.",
+        "Permutation p-value известного сильного эффекта ниже заданного порога.",
+        "CUPED реально снижает дисперсию на тестовом correlated covariate.",
+        "SRM не срабатывает на 50/50 и срабатывает на грубом mismatch.",
+        "MDE уменьшается при увеличении размера выборки."
+      ],
+      "proofs_required": [
+        "known-ground-truth acceptance JSON",
+        "CI/p-value receipt",
+        "CUPED/SRM/MDE checks"
+      ],
+      "does_not_prove": "Не означает, что синтетические 8% являются реальным human productivity effect.",
+      "next_step": "Уровень 4: доказать, что сам evaluator не искажает измерение модели."
+    },
+    {
+      "level": 4,
+      "name": "Evaluator Quality",
+      "short": "measurement bias / safety / failure taxonomy",
+      "declared_status": "VALIDATED",
+      "evidence_class": "REAL_CODE_EXECUTION",
+      "closed_at": "2026-08-15T03:42:00+03:00",
+      "purpose": "Проверить измерительный прибор: ошибка benchmark не должна маскироваться под ошибку модели.",
+      "what_we_prove": "Evaluator v1.2.8 отделяет model contract от safety и functional correctness: импорт/лишний top-level код получает CONTRACT_VIOLATION, выполняется только запрошенная функция, input mutation ловится hidden tests, а harness failures не смешиваются с model failures. Local Transformers server/transport failures preserve per-task traces as HARNESS_ERROR with correlation ids.",
+      "acceptance_criteria": [
+        "Safe lambda-код выполняется и получает PASS.",
+        "Import в model output фиксируется как CONTRACT_VIOLATION, а не случайный NameError/TEST_FAIL.",
+        "Model-generated top-level assert/demo code никогда не выполняется; запрошенная функция изолируется.",
+        "Input mutation для задач с non-mutation contract ловится hidden test как INPUT_MUTATION.",
+        "Опасная конструкция внутри target function получает SAFETY_BLOCK.",
+        "Syntax error получает PARSE_FAIL; логически неверное решение — TEST_FAIL; harness defect — HARNESS_ERROR.",
+        "Regression evidence физически лежит в проекте и SHA-256 VERIFIED.",
+        "Local Transformers HTTP/server failure keeps one trace per requested task and carries a correlation id instead of being mislabeled MODEL_DEGRADED."
+      ],
+      "proofs_required": [
+        "v1.2.2 target-PC finding receipt",
+        "v1.2.3 evaluator hardening regression JSON",
+        "real sandbox execution results",
+        "failure taxonomy checks",
+        "v1.2.8 HARNESS/correlation regression receipt"
+      ],
+      "does_not_prove": "Не превращает best-effort local worker в hardened security sandbox.",
+      "next_step": "Уровень 5: заново прогнать настоящую LLM под evaluator/resource lifecycle v1.2.21; старый benchmark evidence сохранён, но помечен как требующий revalidation."
+    },
+    {
+      "level": 5,
+      "name": "REAL AI Benchmark",
+      "short": "real LLM → Python → hidden tests → latency → taxonomy",
+      "declared_status": "REVALIDATION_REQUIRED",
+      "evidence_class": "REAL",
+      "closed_at": null,
+      "purpose": "Получить честные измерения качества настоящей локальной модели на исполняемых coding-задачах.",
+      "what_we_prove": "Реальный inference и coding execution уже доказаны, но benchmark quality metrics должны быть пересчитаны после evaluator hardening и resource-lifecycle hardening. Fresh v1.2.21 target-PC evidence must include both benchmark traces and resource cleanup/forensics receipts.",
+      "acceptance_criteria": [
+        "Provider/model — реальные, не stub.",
+        "Полный frozen 12-task suite заново запущен evaluator/resource lifecycle v1.2.21.",
+        "Каждая задача имеет execution trace, CONTRACT_VIOLATION/safety/functional taxonomy и hidden-test diagnostics.",
+        "HARNESS_ERROR = 0.",
+        "Non-mutation и contract checks реально присутствуют в target-PC trace.",
+        "Новый target-PC receipt встроен в evidence/ и SHA-256 VERIFIED.",
+        "Resource scope shows preflight, workload telemetry and cleanup receipt without unresolved critical resource guard."
+      ],
+      "proofs_required": [
+        "v1.2.2 superseding finding",
+        "fresh v1.2.21 real benchmark + resource cleanup receipt",
+        "task/profile metrics",
+        "target-PC trace summary"
+      ],
+      "does_not_prove": "Coding benchmark не доказывает, что реальные разработчики стали быстрее на X%.",
+      "next_step": "После нового REAL AI benchmark + resource cleanup evidence v1.2.21 Level 5 может снова стать CLOSED; только затем разблокируется Level 6."
+    },
+    {
+      "level": 6,
+      "name": "Model Comparison & Selection",
+      "short": "leaderboard / champion-challenger / quality-latency-reliability",
+      "declared_status": "BLOCKED",
+      "evidence_class": "REAL_REQUIRED",
+      "closed_at": null,
+      "purpose": "Перейти от оценки одной модели к объективному выбору лучшей AI-конфигурации под конкретный workload.",
+      "what_we_prove": "Несколько реальных моделей проходят один и тот же frozen benchmark при фиксированных правилах; выбор champion делается по заранее заданным критериям, а не вручную после просмотра результата.",
+      "acceptance_criteria": [
+        "Минимум две реальные модели прогнаны на одном frozen task suite.",
+        "Для каждой модели есть минимум один полный evidence bundle; желательно repeated runs.",
+        "Leaderboard включает pass@1, unit-test rate, latency, reliability и failure taxonomy.",
+        "Есть paired/stratified comparison и uncertainty, где это применимо.",
+        "Champion/challenger verdict следует заранее описанной decision policy."
+      ],
+      "proofs_required": [
+        "model A receipt",
+        "model B receipt",
+        "leaderboard JSON",
+        "selection verdict"
+      ],
+      "does_not_prove": "Лучшая benchmark-модель не обязательно даёт максимальный human productivity uplift.",
+      "next_step": "Сначала revalidate Level 5 на v1.2.21. Capacity Lab даёт machine-envelope/sweet-spot pre-stage; затем полный frozen benchmark/repeated runs дают champion/challenger evidence."
+    },
+    {
+      "level": 7,
+      "name": "Human Productivity Experiment",
+      "short": "control vs AI developers / causal effect / guardrails",
+      "declared_status": "LOCKED",
+      "evidence_class": "REAL_HUMAN_DATA_REQUIRED",
+      "closed_at": null,
+      "purpose": "Ответить на главный прикладной вопрос: помогает ли выбранный AI настоящим разработчикам и для каких типов задач.",
+      "what_we_prove": "На реальной control-vs-AI telemetry оценивается cycle time и causal effect с SRM/balance/CUPED/MDE, одновременно контролируются defects, review time и другие guardrails.",
+      "acceptance_criteria": [
+        "Есть реальный dataset human telemetry с provenance и control/AI cohorts.",
+        "Эксперимент имеет понятный assignment/governance и не маскирует observational bias под RCT.",
+        "SRM и pre-treatment balance проверены.",
+        "Primary effect имеет CI/uncertainty; guardrails рассчитаны.",
+        "Сегменты и heterogeneous effect проверены без cherry-picking."
+      ],
+      "proofs_required": [
+        "real human dataset provenance",
+        "preregistration/analysis plan",
+        "causal report",
+        "guardrail report"
+      ],
+      "does_not_prove": "Synthetic RCT может валидировать pipeline, но сам по себе не закрывает REAL human gate.",
+      "next_step": "Разблокируется после закрытия Level 6 и появления настоящей human telemetry."
+    },
+    {
+      "level": 8,
+      "name": "Business Decision Layer",
+      "short": "SHIP / HOLD / ROLLBACK / ROI / ownership",
+      "declared_status": "LOCKED",
+      "evidence_class": "REAL_BUSINESS_DATA_REQUIRED",
+      "closed_at": null,
+      "purpose": "Превратить исследовательские результаты в обоснованное решение компании о масштабировании AI-инструмента.",
+      "what_we_prove": "Productivity effect, quality guardrails, reliability и стоимость объединены в decision policy с владельцем решения, ROI и условиями rollback/monitoring.",
+      "acceptance_criteria": [
+        "Level 7 закрыт реальным human evidence.",
+        "Есть реальные или утверждённые cost inputs для AI и engineering time.",
+        "Decision policy заранее определяет SHIP/HOLD/ROLLBACK условия.",
+        "Есть ROI/sensitivity analysis и claim boundaries.",
+        "Есть owner, monitoring criteria и rollback trigger."
+      ],
+      "proofs_required": [
+        "business decision report",
+        "ROI/sensitivity evidence",
+        "ownership/monitoring receipt"
+      ],
+      "does_not_prove": "Synthetic what-if полезен для демонстрации механизма, но не закрывает реальный бизнес-gate.",
+      "next_step": "Финальный gate проекта после реального human experiment."
+    }
+  ]
+}

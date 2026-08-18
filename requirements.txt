@@ -1,0 +1,4 @@
+# Runtime has no third-party dependencies.
+# Optional developer tools:
+pytest>=8
+ruff>=0.9

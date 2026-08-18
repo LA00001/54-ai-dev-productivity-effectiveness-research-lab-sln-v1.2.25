@@ -1,0 +1,36 @@
+{
+  "schema": "resource-supervisor-build-acceptance-v1",
+  "version": "1.2.4",
+  "generated_at_local": "2026-08-15T04:31:00+03:00",
+  "evidence_class": "AUTOMATED_BUILD_VALIDATION",
+  "status": "PASS_BUILD_CONTRACT_TARGET_PC_REVALIDATION_REQUIRED",
+  "validated": {
+    "always_on_resource_streams": true,
+    "per_scope_resource_trails": true,
+    "cpu_ram_pagefile_disk_network_gpu_schema": true,
+    "related_process_pid_attribution_schema": true,
+    "temperature_power_fan_unavailable_is_explicit": true,
+    "critical_resource_safety_evaluator": true,
+    "matrix_runtime_job_preflight": true,
+    "provider_isolation_and_verified_cleanup_contract": true,
+    "final_cleanup_in_finally": true,
+    "transformers_worker_heartbeat_and_timeout": true,
+    "shared_runtime_reuse_and_success_probe_cache": true,
+    "windows_unique_temp_atomic_persistence": true,
+    "no_project_cmd_workflow": true
+  },
+  "automated_checks": {
+    "unit_test_methods": 53,
+    "unit_tests": "PASS",
+    "python_compileall": "PASS",
+    "ui_javascript_node_check": "PASS"
+  },
+  "target_pc_revalidation_required": [
+    "Confirm Local Transformers/Ollama/LM Studio are isolated one provider at a time on the target Windows PC.",
+    "Confirm post-row and final cleanup receipts match actual process/GPU-memory release.",
+    "Confirm Windows GPU counters are available on the Intel Iris Xe driver used by the target PC.",
+    "Confirm temperature/power/fan source is either real and identified or explicitly UNAVAILABLE.",
+    "Confirm no matrix persistence WinError 5 recurs under target-PC polling/concurrency."
+  ],
+  "claim_boundary": "This artifact validates implementation and automated regression behavior in the build environment. It is not a target-PC thermal or resource-release acceptance receipt."
+}

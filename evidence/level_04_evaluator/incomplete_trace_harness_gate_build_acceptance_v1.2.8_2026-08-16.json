@@ -1,0 +1,17 @@
+{
+  "schema": "build-acceptance-v1",
+  "captured_at": "2026-08-16T00:25:56+03:00",
+  "project_version": "1.2.8",
+  "rules": [
+    "Local Transformers response cardinality must equal prompt cardinality",
+    "short/empty batches produce one HARNESS_ERROR result per prompt",
+    "matrix expected_trace_count must equal trace_count",
+    "incomplete task traces force infra_fail",
+    "release PASS requires HARNESS_ERROR=0 and incomplete_trace_cells=0"
+  ],
+  "regression_tests": [
+    "test_transformers_empty_hot_server_batch_is_harness_error_not_model_degraded",
+    "test_incomplete_task_traces_are_infra_fail_and_block_release"
+  ],
+  "claim_boundary": "Prevents infrastructure loss from being mislabeled as weak-model quality; does not claim any model passes the benchmark."
+}

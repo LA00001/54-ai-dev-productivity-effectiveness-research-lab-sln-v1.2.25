@@ -1,0 +1,24 @@
+{
+  "schema": "capacity-policy-v1",
+  "context_length": 2048,
+  "max_new_tokens": 220,
+  "lmstudio_gpu": "max",
+  "lmstudio_ttl_seconds": 300,
+  "quality_pass_at_1_threshold": 0.5,
+  "degraded_mean_latency_ms": 120000,
+  "download_reserve_gb": 5.0,
+  "weights": {
+    "quality": 0.55,
+    "speed": 0.25,
+    "resource": 0.2
+  },
+  "notes": [
+    "3B and 7B LM Studio targets are acquired automatically as Q4_K_M GGUF when absent.",
+    "Acquisition is bounded: local catalog -> LM Studio REST -> explicit Hugging Face lms get -> resumable GGUF download + automatic lms import.",
+    "Native no-progress stalls trigger fallback after 240 seconds; the native phase is capped at 900 seconds.",
+    "DOWNLOAD_FAIL means model acquisition was not completed and must not be interpreted as HARDWARE_LIMIT.",
+    "7B recovery starts low-to-high: 2%, 5%, 10%, 25%, 50%, 75%, AUTO, MAX, GPU layers OFF, then reduced-context and memory-tuned recovery; 3B control remains GPU MAX.",
+    "A lower-model HARDWARE_LIMIT stops larger LM Studio ladder attempts to protect the machine.",
+    "Operational sweet-spot scoring is provisional while required ladder targets are unmeasured and does not by itself close Level 6."
+  ]
+}

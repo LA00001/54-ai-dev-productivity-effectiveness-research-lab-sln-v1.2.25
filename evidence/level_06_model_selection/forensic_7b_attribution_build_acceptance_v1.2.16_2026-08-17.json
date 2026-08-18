@@ -1,0 +1,33 @@
+{
+  "schema": "build-acceptance-v1",
+  "title": "v1.2.16 7B forensic attribution + streamed load diagnostics build acceptance",
+  "created_at": "2026-08-16T21:43:41.388718+00:00",
+  "project_version": "1.2.16",
+  "evidence_mode": "AUTOMATED_BUILD_VALIDATION_PRESTAGE",
+  "claim_boundary": "Validates code/orchestration/telemetry semantics only. A fresh target-PC run is required before claiming a 7B profile stable or unsupported.",
+  "target_pc_defects_addressed": [
+    "host/stale Windows GPU Process Memory counters were mislabeled as per-model GPU memory",
+    "observed llama-server config on failed loads did not replace initialized None actual_load_config",
+    "buffered lms load hid maximum pre-crash loading percentage",
+    "LM Studio REST HTTP 500 response body was discarded",
+    "forced stage/end resource snapshots were not merged into scope peaks/observations",
+    "PowerShell collected process_perf/tcp but omitted them from returned JSON",
+    "GPU OFF label incorrectly implied pure CPU/RAM although KV offload is a separate runtime policy"
+  ],
+  "checks": {
+    "python_regression": "PASS · 97/97",
+    "python_compileall": "PASS",
+    "javascript_syntax": "PASS",
+    "http_health": "PASS · version 1.2.16 · status=ok",
+    "pid_scoped_model_gpu_memory": "PASS",
+    "host_gpu_counter_kept_separate": "PASS",
+    "llama_server_actual_config_parser": "PASS",
+    "streamed_lms_load_progress": "PASS",
+    "native_exit_decimal_and_hex": "PASS",
+    "http_error_body_preservation": "PASS",
+    "forced_scope_snapshot_aggregation": "PASS",
+    "process_perf_tcp_payload_returned": "PASS",
+    "3b_control_orchestration_unchanged": "PASS",
+    "dotnet_launcher_build": "NOT_RUN · dotnet SDK unavailable in build container"
+  }
+}

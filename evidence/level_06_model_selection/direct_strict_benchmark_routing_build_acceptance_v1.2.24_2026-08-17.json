@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "version": "1.2.24",
+  "evidence_mode": "AUTOMATED_BUILD_REGRESSION",
+  "created_at": "2026-08-17T22:12:00+03:00",
+  "purpose": "Fix v1.2.23 false lmstudio_model_not_visible failures after a STRICT dynamic llama.cpp probe had already reached HEALTHY.",
+  "checks": {
+    "python_tests": "PASS 118/118",
+    "python_compileall": "PASS",
+    "javascript_syntax": "PASS",
+    "http_health": "PASS v1.2.24",
+    "strict_dynamic_endpoint_regression": "PASS",
+    "direct_models_preflight_regression": "PASS",
+    "compact_vulkan_oom_regression": "PASS",
+    "dotnet_launcher_compile": "NOT_RUN_DOTNET_SDK_UNAVAILABLE"
+  },
+  "behavioral_contract": [
+    "STRICT load returns a dynamic base_url and health_url.",
+    "Capacity validates that same endpoint instead of LM Studio managed :1234.",
+    "Benchmark uses the model id returned by the direct endpoint /v1/models.",
+    "Direct benchmark evidence preserves backend=direct_strict_llama_cpp.",
+    "Native stderr remains in per-command direct-llama.log; main Capacity card shows a compact classified reason."
+  ],
+  "claim_boundary": "Automated build evidence validates routing and classification logic. Real Windows/Vulkan performance and model quality still require target-PC execution."
+}

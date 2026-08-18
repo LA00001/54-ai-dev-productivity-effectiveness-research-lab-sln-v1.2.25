@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "version": "1.2.23",
+  "kind": "BUILD_ACCEPTANCE_ONLY",
+  "formal_level_closure": false,
+  "title": "Stable Capacity + Local Chat Integration build acceptance",
+  "checks": {
+    "python_unittest": "PASS 115/115",
+    "python_compileall": "PASS",
+    "javascript_syntax": "PASS",
+    "http_health": "PASS v1.2.23",
+    "maturity_live_overlay": "PASS",
+    "capacity_dynamic_port_contract": "PASS",
+    "quality_gate_contract": "PASS",
+    "capacity_to_chat_ui_contract": "PASS"
+  },
+  "claim_boundary": "Automated build regression only. Windows Vulkan target-PC behavior and formal Acceptance Center closure require real target-PC evidence."
+}

@@ -1,0 +1,17 @@
+{
+  "evidence_type": "REAL_AI_BENCHMARK_REVALIDATION_NOTICE",
+  "created_at": "2026-08-15T03:42:00+03:00",
+  "status": "REVALIDATION_REQUIRED",
+  "historical_real_inference_proven": true,
+  "historical_benchmark_id": "ai-df179aff13",
+  "provider": "lmstudio",
+  "model": "qwen2.5-1.5b-instruct",
+  "reason": "Evaluator v1.2.2 had contract/extraction/non-mutation measurement gaps documented in Level 4 finding. A fresh target-PC run with evaluator v1.2.3 is required before Level 5 can close again.",
+  "required_next_evidence": [
+    "fresh v1.2.3 12-task full suite",
+    "HARNESS_ERROR=0",
+    "contract taxonomy present",
+    "non-mutation checks present",
+    "target-PC session logs"
+  ]
+}

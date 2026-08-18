@@ -1,0 +1,19 @@
+{
+  "evidence_id": "L01-TARGET-PC-HF-RESET-V1210-20260816-025",
+  "level": 1,
+  "title": "Target-PC v1.2.10 Hugging Face WinError 10054 during 3B acquisition",
+  "observed_at": "2026-08-16T13:44:03+03:00",
+  "evidence_mode": "REAL_TARGET_PC_SCREENSHOT",
+  "project_version": "1.2.10",
+  "target": "Qwen2.5-Coder 3B Instruct · LM Studio",
+  "phase": "DOWNLOAD",
+  "observed_error": "URLError wrapping WinError 10054: remote host forcibly closed an existing connection",
+  "classification": "DOWNLOAD_TRANSPORT_FAILURE",
+  "not_proven": [
+    "This does not show that the 3B model is unavailable.",
+    "This does not show a hardware limit.",
+    "This does not measure model quality or GPU capacity."
+  ],
+  "superseding_action": "v1.2.11 replaces one long urllib stream with resumable curl plus independent short HTTP Range chunks.",
+  "screenshot": "target_pc_hf_winerror10054_v1.2.10_2026-08-16.png"
+}
